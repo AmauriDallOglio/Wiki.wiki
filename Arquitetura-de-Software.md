@@ -1,6 +1,6 @@
 # **Introdução à Arquitetura**
 
-É o desenho estrutural de um sistema de software, mostrando como os componentes se organizam e interagem. Arquitetura de software é o projeto de alto nível que define como o software será construído e como suas partes vão trabalhar juntas. 
+É o desenho estrutural de um sistema de software, mostrando como os componentes se organizam e interagem. Arquitetura de software é o projeto de alto nível que define como o software será construído e como suas partes vão trabalhar juntas.  Em outras palavras, a arquitetura de sistema é a representação e descrição de como o sistema funciona e se comunica com outros componentes do sistema em geral. Ela serve como um projeto fundamental, um mapa detalhado que guia o desenvolvimento e a evolução de qualquer solução tecnológica.
 
 # **Princípios Gerais de uma boa Arquitetura**
 
@@ -15,6 +15,41 @@ O Zachman Framework é uma estrutura conceitual desenvolvida por John Zachman na
 * Informações sobre pessoas e estruturas organizacionais estão aqui.
 * When: Quando as coisas acontecem? Questões relativas ao tempo aparecem aqui.
 * Why: Por que as coisas acontecem? Aqui vão as informações relativas às motivações da organização, incluindo seus planos estratégicos de negócio.
+
+
+## Fundamentais para o desenvolvimento de software moderno:
+
+* Arquiteturas de Software: Principais Padrões Arquitetônicos.
+* Modelos de Serviço em Nuvem: Apresentação dos modelos SaaS, PaaS e IaaS, com suas características e diferenças.
+* Padrões de Comunicação: Explicação sobre CORS, Coreografia x Orquestração, Event Sourcing, Serverless Apps, API Gateway e Stateless vs Stateful applications.
+* Padrões e Princípios de Desenvolvimento: Apresentação dos princípios SOLID, Domain-Driven Design (DDD), Gang of Four (GoF) Design Patterns e Clean Code.
+* *  SOLID: Um acrônimo para cinco princípios de design de software que visam tornar os designs de software mais compreensíveis, flexíveis e  ustentáveis:Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion.
+* * DDD (Domain-Driven Design): Uma abordagem de desenvolvimento de software que foca na modelagem do domínio de negócio, com a linguagem e a
+estrutura do código refletindo o domínio.
+* * GOF (Gang of Four Design Patterns): Uma coleção de 23 padrões de design de software que fornecem soluções reutilizáveis para problemas comuns de design de software.
+* * Clean Code: Um conjunto de práticas e princípios para escrever código que é fácil de ler, entender e manter.
+
+* Testes e Qualidade de Software: Explicação sobre TDD, BDD, tipos de testes (unitários, integração, carga) e observabilidade.
+* * TDD (Test-Driven Development): Uma metodologia de desenvolvimento onde os testes são escritos antes do código de produção, guiando o design e
+* * garantindo a cobertura de testes.
+* * BDD (Behavior-Driven Development): Uma extensão do TDD que foca no comportamento do sistema a partir da perspectiva do usuário, usando uma
+* * linguagem mais natural para descrever os testes.
+* * Testes Unitários: Testam pequenas unidades isoladas de código para garantir que funcionem conforme o esperado.
+* * Testes de Integração: Verificam a interação entre diferentes módulos ou serviços do sistema.
+* * Testes de Carga: Avaliam o desempenho do sistema sob condições de alta demanda para identificar gargalos e limites.
+
+* Deploy e Containers: Apresentação sobre containerização com Docker, orquestração com Kubernetes e estratégias de deploy como Canary Deploy.
+* * Containerização (Docker): Uma tecnologia que empacota aplicações e suas dependências em contêineres isolados, garantindo que funcionem de forma;
+* * consistente em qualquer ambiente.
+* * Orquestração (Kubernetes - K8s): Uma plataforma de código aberto para automatizar a implantação, o dimensionamento e o gerenciamento de
+* * aplicações em contêineres.
+* * Canary Deploy: Uma estratégia de implantação que libera uma nova versão de software para um pequeno subconjunto de usuários antes de liberá-la para todos, minimizando o risco
+
+
+* Mensageria e Comunicação Assíncrona: Explicação sobre sistemas de mensageria como RabbitMQ, Kafka, diferenças entre event broker e message broker.
+* * Mensageria (Mass Transit, RabbitMQ, Service Bus, Kafka): Tecnologias que permitem a comunicação assíncrona entre diferentes partes de um sistema, desacoplando-as e melhorando a resiliência.
+* * Event Broker vs Message Broker: Um event broker foca na distribuição de eventos (notificações de algo que aconteceu), enquanto um message broker foca na entrega de mensagens (dados com uma intenção específica).
+* * Event Streaming (Apache Kafka, Apache Pulsar, Amazon Kinesis): Plataformas que permitem o processamento de grandes volumes de dados em tempo real, ideal para cenários de big data e análise de eventos
 
 # **Principais Padrões Arquitetônicos**
 
@@ -63,6 +98,20 @@ Na arquitetura orientada a eventos, os componentes do sistema se comunicam por m
 Esse modelo proporciona um alto nível de desacoplamento, permitindo que os componentes do sistema sejam modificados ou substituídos sem impactar outras partes da aplicação. Além disso, facilita a escalabilidade e melhora a resposta a eventos em tempo real.
 
 Por outro lado, esse padrão pode ser mais complexo de gerenciar, exigindo ferramentas de monitoramento e rastreamento para garantir a entrega e o processamento correto dos eventos. Ele é amplamente utilizado em sistemas de IoT, aplicações financeiras e processamento de fluxos de dados em tempo real.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
