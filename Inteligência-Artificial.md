@@ -19,6 +19,18 @@ No entanto, essa agilização sem precedentes não vem sem um preço. A facilida
 
 As limitações da IA, como a possibilidade de informações incorretas, desatualizadas ou viesadas, e a ausência de pensamento crítico próprio, reforçam a necessidade de o aluno manter sua capacidade de análise e verificação. O risco de "alucinações" por parte da IA exige que o estudante não aceite qualquer informação sem a devida criticidade. A substituição do desenvolvimento autoral de temáticas por respostas geradas automaticamente é uma objeção longínqua que ameaça a originalidade e a profundidade do aprendizado.
 
+Automatização de Código com IA Generativa, representa um avanço significativo no desenvolvimento de software, ela pode aumentar a produtividade, reduzir o tempo de entrega e até democratizar o acesso à programação, já que pessoas com menos conhecimento técnico podem gerar soluções funcionais.
+
+Com esta revolução do conhecimento, como aplicar o esforço tradicional à era da inteligência artificial, a aquisição de conhecimento era um processo intrinsecamente ligado ao esforço, à paciência e à persistência, onde a dificuldade em encontrar a informação certa ou a necessidade de decifrar conceitos complexos fortalecia a capacidade da compreensão e valorizava a conquista do saber, esse uso sem critérios pode introduzir riscos das boas práticas ou código de baixa qualidade.
+
+Dessa forma a revisão Humana de sempre realizar code review por desenvolvedores experientes se tornará cada vez mais útil, a dependências por ferramentas de testes automatizados validando padrões de segurança, novas politicas com padrões cada vez mais rígidas no desenvolvimento dessa forma a capacitação pessoal para entendes o preço da agilização da informação automatizada e a perda do entusiasmo tradicional.
+
+Dessa mesma forma observo o problema da integração da Inteligência Artificial na Engenharia de Confiabilidade de Sites (SRE), representa uma evolução natural no esforço humano de tornar sistemas cada vez mais autônomos. Com o apoio da IA, tarefas repetitivas de monitoramento podem ser automatizadas, incidentes podem ser previstos antes mesmo de acontecerem.
+
+Os resultados do vicio de decisões colocando todo valor e mérito a informação automatizada e minimizando as habilidades humanas de prever resultados baseados em sentimentos, consigo reflexões importantes, a confiança em sistemas sempre foi construída a partir do esforço humano, da experiência acumulada e do julgamento crítico diante de situações inesperadas, quando delegamos parte desse julgamento a algoritmos, corremos o risco de introduzir erros difíceis de detectar, dependência excessiva da automação e a perda da habilidade humana de interpretar e até mesmo de julgar mesmo na dúvida se esta fazendo a coisa certa.
+
+Para estabelecer confiança em operações críticas, será cada vez mais necessário equilibrar a autonomia da IA com mecanismos de supervisão humana, isso inclui manter revisões periódicas de decisões automatizadas, por pessoas especializadas em definir estas regras e conhecimento de negocio estratégico, preparação das equipes para compreender as limitações da IA, com esta observabilidade, permitirá que a tecnologia seja uma aliada confiável, sem substituir completamente a responsabilidade humana.
+
 
 # Questões Éticas e a Reconfiguração da Avaliação
 
