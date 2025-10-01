@@ -1,79 +1,52 @@
 Introdução às Arquiteturas e Estruturas de LLMs
 
-Como você vai dominar arquiteturas e estruturas de LLMs, você irá passar pela introdução das arquiteturas e estruturas do LLM, o qual é o vídeo que estamos estudando. Nele, veremos as evoluções das arquiteturas de modelos de linguagem, o funcionamento das camadas de atenção, a estrutura interna dos LLMs e as tendências e inovações em arquiteturas de LLMs.
-
+Como você vai dominar arquiteturas e estruturas de LLMs, você irá passar pela introdução das arquiteturas e estruturas do LLM, veremos as evoluções das arquiteturas de modelos de linguagem, o funcionamento das camadas de atenção, a estrutura interna dos LLMs e as tendências e inovações em arquiteturas de LLMs.
 Mas você deve estar se perguntando: por que devo entender essas arquiteturas e estruturas de LLMs? Porque quem entende como funciona a IA por dentro se torna capaz de otimizar modelos, resolver problemas de desempenho e fazer escolhas mais inteligentes entre os modelos disponíveis no mercado. Além disso, pode trabalhar no desenvolvimento de agentes, aplicações e produtos baseados em IA.
-
 Então, dominar arquitetura é sair do papel de usuário. E eu tenho certeza que você quer ser um criador de novas ideias e inovações. Antes de começar, é muito importante que você entenda que, para aproveitar ao máximo este curso, é recomendado ter conhecimento dos fundamentos de LLMs.
-
 Ao concluir este curso, você será capaz de identificar as principais arquiteturas de LLMs, como os Transformers. Você também vai aprimorar as suas habilidades em NLP através das arquiteturas. E lembre-se: o seu feedback é muito importante para nós. Utilize a sessão de feedbacks, que fica no canto superior direito, logo acima do vídeo, para compartilhar suas sugestões. Fique tranquilo, pois estamos aqui para te ajudar a aprender e crescer.
 
 Evolução das Arquiteturas de Modelos de Linguagem
 
 Seguindo essa jornada, agora você está na aula sobre a evolução da arquitetura de modelos de linguagem e o que são os modelos de linguagens tradicionais. O primeiro tópico que vamos abordar é: o que são os modelos de linguagens tradicionais?
-
 Eles funcionam como calculadoras de texto, tentando prever ou entender palavras e frases baseados em probabilidades e padrões do que já viram antes. Porém, eles não entendem de fato o que estão lendo; apenas “chutam” o que vem depois, com base no que apareceu antes.
-
 O primeiro modelo conhecido é o N-Gramas. Ele funciona como um contador de palavras. Imagine que você tem um texto e começa a contar quantas vezes certas sequências de palavras aparecem. Por exemplo: se toda vez que aparece “eu gosto de”, logo depois vem “pizza”, o modelo aprende isso.
-
 O problema é que ele só olha para poucas palavras anteriores. Se o n for dois ou três, ele só verá duas ou três palavras para trás. Assim, se a informação estava no início da frase, ele já esqueceu.
-
 Depois surgiram os modelos lineares, como o Naive Bayes e a Regressão Logística. Eles não geravam texto, mas eram bons em classificar, por exemplo: “esse comentário é positivo ou negativo?”. Rápidos e simples, mas limitados para compreender linguagem natural de forma profunda.
-
 Para superar essa limitação, surgiram as Redes Neurais Recorrentes (RNNs). Elas conseguiam ler sequências completas, lembrando do que vinha antes. Porém, tinham memória curta: se o início da frase estava distante, esqueciam ao gerar o final. Esse problema é chamado de desvanecimento do gradiente.
-
 Para resolver, surgiram LSTMs e GRUs, que usam portões para decidir o que lembrar, esquecer ou descartar. Isso permitia lembrar de informações mais distantes, mas ainda falhavam em contextos muito longos ou complexos.
 
 Assim nasceu uma nova arquitetura: os Transformers.
 
 Antes de falar deles, alguns exemplos de usos dos modelos tradicionais que ainda existem: corretores ortográficos, análise de sentimentos em redes sociais, classificação de e-mails como spam, traduções simples (como no antigo Google Translate) e sistemas de busca antes da chegada do Google BERT.
-
 Os problemas principais dos modelos tradicionais eram: dificuldade de entender dependências longas, processamento lento e sequencial, contexto limitado e incapacidade de capturar relações globais.
-
 Com os Transformers, houve uma revolução. Enquanto os modelos antigos liam palavra por palavra, o Transformer processa tudo em paralelo. Ele transforma palavras em vetores que representam significado e relações.
-
 A mágica acontece na operação de Self-Attention. Cada palavra (vetor) olha para todas as outras ao mesmo tempo, ajustando seu significado com base no contexto. Assim, a palavra “banco” pode ser entendida como “instituição financeira” ou “lugar para sentar”, dependendo do contexto.
-
 Isso resolveu problemas de velocidade, dependências longas e perda de informação. O Transformer escala bem: quanto mais dados, mais forte ele fica. Diferente dos modelos antigos, não sofre com o desvanecimento do gradiente.
-
 O impacto foi enorme: surgiram os LLMs modernos, como GPT, Claude, LLaMA, Gemini e PaLM. Eles aceleraram a evolução de agentes inteligentes, copilotos, assistentes de conversação e viabilizaram modelos multimodais (texto, imagem, áudio). Transformaram negócios, profissões, educação e a sociedade.
 
 Explorando os Modelos de Linguagem
 
 Agora que sabemos como os Transformers revolucionaram a IA, veremos na prática como isso aconteceu. No hands-on, testaremos os modelos tradicionais e os modernos.
-
 N-Gramas: ao completar a frase “Eu gosto de comer no café da manhã”, o modelo sugere “pão”, pois essa é a palavra com maior frequência histórica. Isso mostra como esses modelos previam sempre com base em palavras vizinhas.
-
 RNNs/LSTMs: ao completar a frase “A menina que viu o cachorro que estava latindo para o homem que vendia balões...”, o modelo pode gerar: “...começou a chorar quando percebeu que ele havia desaparecido”. Aqui, ele consegue manter uma dependência longa, mas ainda limitado.
-
 Transformers: para a mesma frase, um Transformer pode gerar: “...ficou assustada e correu para chamar a mãe”. A resposta é mais realista e coerente.
-
 Depois, testamos o raciocínio de um Transformer com a pergunta: “Por que, quando no Brasil é dia, no Japão é noite?”. Ele explica corretamente sobre a rotação da Terra, mostrando sua capacidade de lógica contextual.
-
 Por fim, testamos multitarefas: pedimos tradução e criação de tabela comparativa entre LLMs e modelos tradicionais. O modelo traduziu e criou a tabela instantaneamente, provando sua capacidade paralela.
 
 Funcionamento das Camadas de Atenção
 
 As camadas de atenção são o coração do Transformer. Elas decidem o que realmente importa em uma frase, não importando se a palavra está no início ou no fim.
-
 Exemplo: “A gata subiu na árvore porque ela estava com medo”. Quem é “ela”? A árvore ou a gata? Para nós, é óbvio que é a gata. A camada de atenção faz exatamente essa análise.
-
 Cada palavra é convertida em três vetores: Query (o que procuro), Key (o que ofereço) e Value (a informação que carrego). A atenção calcula pesos para determinar quais palavras são mais relevantes.
-
 Esse processo ocorre várias vezes em paralelo, no chamado Multi-Head Attention. Algumas cabeças analisam gramática, outras semântica, outras padrões mais sutis.
-
 A vantagem é que o Transformer entende dependências longas, processa rápido e em paralelo, e funciona não só para texto, mas também para imagens, áudios e vídeos.
 
 Estrutura Interna dos LLMs
 
 Quando conversamos com um LLM, como o ChatGPT, há uma grande engenharia por trás. Tudo começa com os tokens, que transformam palavras em números. Palavras semelhantes, como “gato” e “felino”, têm vetores próximos.
-
 Depois entram as camadas de atenção, que determinam para onde olhar. Em seguida, o Feed-Forward, que processa cada token localmente, aplicando transformações e refinando informações.
-
 Entre essas etapas, existem normalizações e conexões residuais, que mantêm a estabilidade do treinamento e evitam perda de informação.
-
 Esse processo se repete em várias camadas. No final, os resultados passam por uma camada de saída que gera probabilidades para prever a próxima palavra.
-
 Assim, o LLM transforma texto em números, números em representações, representações em entendimentos e, por fim, novamente em texto.
 
 
