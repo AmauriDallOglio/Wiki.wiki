@@ -1,14 +1,58 @@
 # Inteligência artificial
 
 O que que é a inteligência artificial? Eu acho que esse é o primeiro ponto: como que a gente define a inteligência artificial. Então, a inteligência artificial é a capacidade dos sistemas e das máquinas de realizar tarefas que exigem um nível de inteligência comparável ao do ser humano. Muitas vezes, ela tenta simular esse raciocínio humano para perceber e interpretar as informações que está recebendo, a fim de tomar decisões e resolver problemas.
-
 Basicamente, ela tem uma capacidade muito grande de automatizar processos e tomar decisões complexas com base em dados. Além disso, impulsiona a inovação, que é o grande motivo de tudo que estamos falando agora, na época atual. Em diversos setores, há aplicações que tentam prever ameaças e prevenir ataques cibernéticos. Não só isso, mas também prever onde podem acontecer falhas por meio da análise de dados.
-
 A inteligência artificial tem ainda a capacidade de explorar exames de saúde, como imagens, registros elétricos e outros diagnósticos. Até aí, com todos esses pontos, se você for pensar, hoje todos os sistemas que você usa no seu dia a dia de alguma forma têm inteligência artificial por trás, seja para tentar te dar o conteúdo mais assertivo possível, seja para tentar te vender algo que faça mais sentido para você em termos de propaganda.
-
 Isso acontece, por exemplo, quando você entra em alguns tipos de sites, redes sociais ou mesmo em aplicativos como Netflix ou TikTok. O tipo de informação que aparece para você, no final, é gerado por inteligência artificial. O que ela tenta fazer é manter o engajamento total naquela plataforma por meio de algoritmos que analisam suas informações: o que você está assistindo, o que você está fazendo, o que você curte, onde você passa mais tempo. Com base nesse comportamento, a IA começa a te dar novas informações relacionadas.
-
 Mas a inteligência artificial vai muito além desse tipo de função que a gente costuma citar. Existem também soluções baseadas em localização e várias outras aplicações menores e já bem antigas no nosso dia a dia. Ou seja, de forma oficial, a inteligência artificial também está presente como um modo de fornecer informações baseadas em dados.
+
+# As siglas mais quentes da tecnologia e da inteligência artificial como ML (Machine Learning), PNL (Processamento de Linguagem Natural), LLM (Large Language Models) e GenAI (Inteligência Artificial Generativa) 
+
+## Aprendizado de Máquina (Machine Learning)
+Aprendizado de máquina com machine learning em aplicações, né? Muito do que se fala hoje, por exemplo, em chatbot, que é uma ferramenta importante. A digitalização das empresas também tem muito disso. Nos smartphones vemos questões de automação residencial, identificação de temperatura para ligar um dispositivo em determinado horário, ou até o ChatGPT, que também é uma aplicação da Inteligência Artificial que falaremos mais para frente.
+Outro exemplo são os veículos autônomos. Muitos carros tecnológicos já usam algum tipo de Inteligência Artificial, como, por exemplo, manter o carro dentro da faixa, manter a velocidade em relação ao veículo da frente, ligar o sensor do para-brisa automaticamente quando chove ou acender os faróis de forma automática no escuro. Tudo isso são aplicações da inteligência artificial no nosso dia a dia que não estão relacionadas apenas a aplicativos ou à propaganda, mas a diversas funcionalidades.
+Falando um pouco dos conceitos fundamentais, a Inteligência Artificial é um conceito amplo. Já o machine learning significa aprendizado de máquina. É uma subcategoria da Inteligência Artificial que se refere a sistemas que utilizam algoritmos para adquirir a capacidade de aprender a realizar tarefas específicas.
+Por exemplo: um especialista pode treinar o sistema com base em dados históricos para recomendar produtos, detectar fraudes, processar linguagem natural ou até mesmo realizar reconhecimento facial, identificando e autenticando pessoas em fotos e vídeos. Essa aprendizagem dos modelos é realizada por meio do treinamento com um conjunto de dados relevantes para um problema específico.
+Esse tipo de sistema é amplamente utilizado para automatização de tarefas, identificação de padrões e predição de situações específicas. Dentro do machine learning, existem três principais classificações: aprendizado supervisionado, aprendizado não supervisionado e aprendizado por reforço (reinforcement learning).
+
+## Aprendizado Supervisionado
+No aprendizado supervisionado, os algoritmos são treinados com base em dados rotulados. Isso significa que os dados já têm uma resposta conhecida. Por exemplo: mostramos várias imagens classificadas como “gato”. Assim, quando o modelo recebe novas imagens, ele consegue identificar padrões e classificá-las como “gato” ou não.
+Essa abordagem é amplamente utilizada em reconhecimento de padrões e análises preditivas, porque já sabemos as respostas históricas e o sistema tenta repetir esses padrões. Um exemplo é o treinamento de modelos para analisar exames de raio-X e identificar pneumonia. Ao fornecer diversas imagens com diagnóstico confirmado ou não, o modelo aprende a reconhecer os padrões característicos.
+Esse método também pode treinar robôs para reconhecimento de animais, identificar humor das pessoas em textos, ou até analisar imagens e classificá-las corretamente com base em padrões previamente treinados.
+
+## Aprendizado Não Supervisionado
+Já no aprendizado não supervisionado, os algoritmos trabalham com dados não rotulados, ou seja, dados sem respostas conhecidas. O objetivo é encontrar padrões automaticamente, agrupando informações semelhantes.
+Esse método é muito útil, por exemplo, em análise de comportamento de usuários, recomendação de filmes ou agrupamento de perfis demográficos. O sistema descobre padrões sozinho e reduz a dimensionalidade das informações, tornando possível extrair valor mesmo sem rótulos fornecidos pelo usuário.
+
+## Aprendizado por Reforço (Reinforcement Learning)
+O aprendizado por reforço é baseado em interação com o ambiente. O sistema toma decisões, recebe recompensas ou punições e ajusta seu comportamento. Esse processo é bastante utilizado em jogos e robótica, onde o algoritmo busca maximizar recompensas ao longo das tentativas.
+Esse tipo de aprendizado é semelhante ao processo humano de aprendizado por tentativa e erro, sendo aplicado em áreas como jogos de xadrez, navegação de robôs ou outras situações dinâmicas.
+
+## Deep Learning
+O deep learning não é a mesma coisa que machine learning, mas sim um subconjunto dele. Enquanto o machine learning utiliza técnicas estatísticas e matemáticas, o deep learning utiliza redes neurais artificiais com múltiplas camadas, simulando o funcionamento do cérebro humano.
+Essa técnica é utilizada em reconhecimento de voz, imagens e outros dados não estruturados. Diferente do machine learning, que depende da extração manual de características, no deep learning o próprio modelo realiza a extração automática e classificação, tornando o processo mais eficiente em grandes volumes de dados.
+
+## NLP – Processamento de Linguagem Natural
+O Natural Language Processing (NLP) busca fazer com que máquinas compreendam a linguagem humana. Ele traduz textos e falas em números para que algoritmos possam processá-los.
+O NLP permite tarefas como: classificação de textos, análise de sentimentos, tradução automática, geração de conteúdo e respostas a perguntas. Essa tecnologia é a base de assistentes virtuais, tradutores e chatbots.
+
+## LLM – Modelos de Linguagem de Grande Escala
+Os LLM (Large Language Models) são modelos que utilizam técnicas de deep learning e redes neurais treinadas com grandes quantidades de dados. Eles aprendem regras e padrões da linguagem humana e são capazes de prever a próxima palavra em um texto, gerar conteúdo, traduzir, resumir e interagir de forma coerente.
+Os primeiros modelos surgiram em 2018, com menos de 1 bilhão de parâmetros. Hoje, modelos como o GPT-3 possuem 175 bilhões de parâmetros, demonstrando a evolução dessa tecnologia.
+A inteligência artificial generativa, baseada em LLMs, permite que um único modelo execute várias tarefas, como criar textos, traduzir, resumir ou classificar conteúdos, sem necessidade de treinar modelos separados para cada tarefa.
+
+## Outras Siglas Importantes
+
+* CV (Computer Vision): capacidade dos computadores de interpretar imagens e vídeos, usada em segurança, reconhecimento facial e identificação de objetos.
+* DL (Deep Learning): subcategoria de machine learning baseada em redes neurais profundas.
+* RL (Reinforcement Learning): aprendizado baseado em recompensas e punições.
+* GANs (Generative Adversarial Networks): redes neurais que competem entre si, usadas na geração de imagens realistas.
+* CNN (Convolutional Neural Networks): redes neurais profundas usadas em processamento de imagens e visão computacional.
+* RNN (Recurrent Neural Networks): redes neurais para dados sequenciais, como tradução automática e reconhecimento de fala.
+* AIoT (Artificial Intelligence of Things): integração de inteligência artificial com internet das coisas, permitindo decisões automáticas em dispositivos conectados.
+* AGI (Artificial General Intelligence): inteligência artificial geral, ainda em pesquisa, com objetivo de criar máquinas capazes de realizar qualquer tarefa cognitiva humana.
+
+
 
 # A Revolução do Conhecimento: Do Esforço Tradicional à Era da Inteligência Artificial
 
@@ -92,11 +136,6 @@ morais complexas em situações de incerteza ‒ são qualidades intrinsecamente
 
 Esses exemplos ilustram que, embora a IA possa agilizar o conhecimento e otimizar processos de maneiras inimagináveis para as gerações passadas, a genialidade, a intuição, a criatividade, o pensamento crítico e a capacidade de liderança e julgamento moral permanecem domínios essencialmente humanos. A IA é uma ferramenta poderosa, um amplificador de capacidades, mas não um substituto para a centelha da originalidade e do
 entusiasmo que impulsiona a verdadeira inovação e o progresso humano. O desafio, portanto, não é apenas como usar a IA, mas como usá-la de forma a preservar e aprimorar as qualidades humanas que definem a genialidade e a liderança, garantindo que a agilização do conhecimento não leve à atrofia do espírito investigativo e criativo.
-
-
-
-
-
 
 
 
