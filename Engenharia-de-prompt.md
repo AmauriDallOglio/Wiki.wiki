@@ -1,6 +1,10 @@
+# Prompt
+
 Afinal, o que é um prompt? Os prompts são essas telinhas pretas onde passamos comandos. Provavelmente você já deve ter visto, mas quando começaram a surgir ferramentas de Inteligência Artificial, criou-se muita complexidade em relação a prompts e diversas maneiras de extrair qualidade das respostas obtidas. Para lidar com isso, surgiu uma nova profissão: o engenheiro de prompts.
 
-O engenheiro de prompts é basicamente a pessoa que foca em extrair o máximo de um prompt através de algum terminal, como o ChatGPT, onde você escreve para conversar com a ferramenta. O papel desse profissional é escrever prompts otimizados para filtrar o vasto conhecimento da Inteligência Artificial e retornar respostas mais esperadas, contextualizadas e com resultados dentro de algum molde ou premissa, reduzindo a aleatoriedade e trazendo respostas mais assertivas. Em resumo, o prompt engineering é a arte ou ciência de criar mensagens claras para computadores, extraindo o maior potencial de ferramentas de IA que funcionam por comandos.
+# Engenheiros de Prompt
+
+São pessoas especializadas em passar as instruções de forma adequada para gerar as melhores respostas pelas IAs, basicamente a pessoa que foca em extrair o máximo de um prompt através de algum terminal, como o ChatGPT, onde você escreve para conversar com a ferramenta. O papel desse profissional é escrever prompts otimizados para filtrar o vasto conhecimento da Inteligência Artificial e retornar respostas mais esperadas, contextualizadas e com resultados dentro de algum molde ou premissa, reduzindo a aleatoriedade e trazendo respostas mais assertivas. Em resumo, o prompt engineering é a arte ou ciência de criar mensagens claras para computadores, extraindo o maior potencial de ferramentas de IA que funcionam por comandos.
 
 Todo o conceito de prompt engineering envolve filtrar informações, adicionar regras, criar padrões de conversa e estruturar mensagens para que a IA entregue respostas úteis e relevantes. Não é apenas fazer uma pergunta ou pedido; é construir prompts estruturados que obtenham resultados profissionais. Por isso, é uma profissão em crescimento, e prompts bem elaborados podem gerar resultados poderosos, muito além do simples uso de ferramentas como ChatGPT.
 
