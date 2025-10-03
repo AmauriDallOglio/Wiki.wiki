@@ -1,10 +1,46 @@
 # Inteligência artificial
 
-O que que é a inteligência artificial? Eu acho que esse é o primeiro ponto: como que a gente define a inteligência artificial. Então, a inteligência artificial é a capacidade dos sistemas e das máquinas de realizar tarefas que exigem um nível de inteligência comparável ao do ser humano. Muitas vezes, ela tenta simular esse raciocínio humano para perceber e interpretar as informações que está recebendo, a fim de tomar decisões e resolver problemas.
+A inteligência artificial é a capacidade dos sistemas e das máquinas de realizar tarefas que exigem um nível de inteligência comparável ao do ser humano. Muitas vezes, ela tenta simular esse raciocínio humano para perceber e interpretar as informações que está recebendo, a fim de tomar decisões e resolver problemas.
 Basicamente, ela tem uma capacidade muito grande de automatizar processos e tomar decisões complexas com base em dados. Além disso, impulsiona a inovação, que é o grande motivo de tudo que estamos falando agora, na época atual. Em diversos setores, há aplicações que tentam prever ameaças e prevenir ataques cibernéticos. Não só isso, mas também prever onde podem acontecer falhas por meio da análise de dados.
 A inteligência artificial tem ainda a capacidade de explorar exames de saúde, como imagens, registros elétricos e outros diagnósticos. Até aí, com todos esses pontos, se você for pensar, hoje todos os sistemas que você usa no seu dia a dia de alguma forma têm inteligência artificial por trás, seja para tentar te dar o conteúdo mais assertivo possível, seja para tentar te vender algo que faça mais sentido para você em termos de propaganda.
 Isso acontece, por exemplo, quando você entra em alguns tipos de sites, redes sociais ou mesmo em aplicativos como Netflix ou TikTok. O tipo de informação que aparece para você, no final, é gerado por inteligência artificial. O que ela tenta fazer é manter o engajamento total naquela plataforma por meio de algoritmos que analisam suas informações: o que você está assistindo, o que você está fazendo, o que você curte, onde você passa mais tempo. Com base nesse comportamento, a IA começa a te dar novas informações relacionadas.
 Mas a inteligência artificial vai muito além desse tipo de função que a gente costuma citar. Existem também soluções baseadas em localização e várias outras aplicações menores e já bem antigas no nosso dia a dia. Ou seja, de forma oficial, a inteligência artificial também está presente como um modo de fornecer informações baseadas em dados.
+
+# IA generativa
+
+As inteligências artificiais generativas têm a capacidade de criar novas informações a partir de conjuntos de dados pré-existentes. Essas IAs são “ensinadas” a partir de grandes bases de dados com a intenção de que sejam capazes de adquirir o padrão de construção desses dados. Com essa compreensão adquirida, se tornam capazes de gerar novos dados, semelhantes aos dados utilizados para ensinar a IA, mas que podem ser únicos e originais.
+As redes neurais generativas adversativas, também chamadas de GANs pela sua abreviação em inglês, têm essa capacidade de aprendizado e geração de novos dados. As GANs funcionam utilizando duas redes neurais:
+
+A primeira é uma rede geradora, capaz de criar dados;
+A segunda é uma rede discriminadora, que avalia os dados gerados pela primeira.
+Essas redes funcionam em conjunto em um ciclo:
+
+A rede geradora melhora os dados criados com base na nota dada pela rede discriminadora;
+Esse processo é repetido até que a qualidade dos dados gerados seja considerada boa.
+
+
+Tudo isso, faz com que as IAs generativas possam ir além da aprendizagem de máquina convencional. Essas IAs podem aprender por conta própria. Normalmente as IAs não generativas precisam de dados anotados por seres humanos. Ou seja, um identificador de spam precisa de vários exemplos de e-mails que são e não são spam.
+
+Já as IAs generativas podem aprender identificando padrões e agrupamentos dentro do conjunto de dados. Além disso, também podem aprender em ambientes onde recebam recompensas quando realizam uma tarefa de forma que consideramos correta.
+
+As possibilidades de criação são praticamente ilimitadas. Podemos criar imagens, músicas e até mesmo textos completamente novos. É possível programar a IA para criar uma nova música a partir de um conjunto de notas pré-existentes, converter uma notícia de jornal para o estilo de escrita de Machado de Assis ou a foto de um gato para o estilo da Noite Estrelada de Van Gogh.
+
+Em áreas como a saúde, as IAs Generativas podem ser utilizadas para gerar modelos de previsão de testes clínicos, identificar padrões em exames médicos e auxiliar no diagnóstico de doenças.
+
+Já em computação podemos gerar exemplos de códigos via instruções de texto. É possível criar um passo a passo de como executar uma tarefa em um software específico nos baseando no texto de uma pergunta ou mesmo desenhar toda a arquitetura de um software.
+
+Exemplos de IA generativa, com o aumento no interesse em inteligência artificial, têm surgido diversos serviços na internet que utilizam algum tipo de IA generativa. Entretanto, os nomes mais conhecidos são:
+
+* DALL-E;
+* Midjourney;
+* Github Copilot;
+* GPT-3 e GPT-4;
+* Jasper;
+* Bing Chat;
+* Google Bard; e
+* O famoso ChatGPT.
+
+
 
 # As siglas mais quentes da tecnologia e da inteligência artificial como ML (Machine Learning), PNL (Processamento de Linguagem Natural), LLM (Large Language Models) e GenAI (Inteligência Artificial Generativa) 
 
