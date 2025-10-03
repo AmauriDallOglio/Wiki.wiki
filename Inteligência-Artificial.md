@@ -1,10 +1,19 @@
 # Inteligência artificial
 
-A inteligência artificial é a capacidade dos sistemas e das máquinas de realizar tarefas que exigem um nível de inteligência comparável ao do ser humano. Muitas vezes, ela tenta simular esse raciocínio humano para perceber e interpretar as informações que está recebendo, a fim de tomar decisões e resolver problemas.
+IA é uma sigla para Inteligência Artificial. A IA faz parte do campo da ciência da computação, referente à capacidade de máquinas ou sistemas em exibir comportamentos e habilidades de forma semelhante aos humanos, é a capacidade dos sistemas e das máquinas de realizar tarefas que exigem um nível de inteligência comparável ao do ser humano. Muitas vezes, ela tenta simular esse raciocínio humano para perceber e interpretar as informações que está recebendo, a fim de tomar decisões e resolver problemas.
 Basicamente, ela tem uma capacidade muito grande de automatizar processos e tomar decisões complexas com base em dados. Além disso, impulsiona a inovação, que é o grande motivo de tudo que estamos falando agora, na época atual. Em diversos setores, há aplicações que tentam prever ameaças e prevenir ataques cibernéticos. Não só isso, mas também prever onde podem acontecer falhas por meio da análise de dados.
 A inteligência artificial tem ainda a capacidade de explorar exames de saúde, como imagens, registros elétricos e outros diagnósticos. Até aí, com todos esses pontos, se você for pensar, hoje todos os sistemas que você usa no seu dia a dia de alguma forma têm inteligência artificial por trás, seja para tentar te dar o conteúdo mais assertivo possível, seja para tentar te vender algo que faça mais sentido para você em termos de propaganda.
 Isso acontece, por exemplo, quando você entra em alguns tipos de sites, redes sociais ou mesmo em aplicativos como Netflix ou TikTok. O tipo de informação que aparece para você, no final, é gerado por inteligência artificial. O que ela tenta fazer é manter o engajamento total naquela plataforma por meio de algoritmos que analisam suas informações: o que você está assistindo, o que você está fazendo, o que você curte, onde você passa mais tempo. Com base nesse comportamento, a IA começa a te dar novas informações relacionadas.
 Mas a inteligência artificial vai muito além desse tipo de função que a gente costuma citar. Existem também soluções baseadas em localização e várias outras aplicações menores e já bem antigas no nosso dia a dia. Ou seja, de forma oficial, a inteligência artificial também está presente como um modo de fornecer informações baseadas em dados.
+
+E isso é possível a partir do desenvolvimento de [algoritmos](https://www.alura.com.br/artigos/algoritmos-e-logica-de-programacao) e sistemas (lógica simbólica, redes neurais artificiais, algoritmos genéticos e sistemas especialistas) que conseguem desenvolver tarefas feitas pela inteligência humana, como:
+
+* raciocinar;
+* reconhecer padrões;
+* tomar decisões; e
+* entre outras atividades.
+
+Portanto, a inteligência artificial (IA) se faz cada vez mais presente em nosso cotidiano, participando de diversas áreas e setores. Com o avanço da tecnologia, as máquinas estão cada vez mais capazes de realizar tarefas com comportamentos semelhantes à inteligência humana, servindo como suporte para as pessoas no dia a dia profissional com a finalidade de facilitar e otimizar o tempo e a complexidade de determinadas atividades.
 
 # IA generativa
 
