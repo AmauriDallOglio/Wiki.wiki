@@ -6,7 +6,7 @@ A inteligência artificial tem ainda a capacidade de explorar exames de saúde, 
 Isso acontece, por exemplo, quando você entra em alguns tipos de sites, redes sociais ou mesmo em aplicativos como Netflix ou TikTok. O tipo de informação que aparece para você, no final, é gerado por inteligência artificial. O que ela tenta fazer é manter o engajamento total naquela plataforma por meio de algoritmos que analisam suas informações: o que você está assistindo, o que você está fazendo, o que você curte, onde você passa mais tempo. Com base nesse comportamento, a IA começa a te dar novas informações relacionadas.
 Mas a inteligência artificial vai muito além desse tipo de função que a gente costuma citar. Existem também soluções baseadas em localização e várias outras aplicações menores e já bem antigas no nosso dia a dia. Ou seja, de forma oficial, a inteligência artificial também está presente como um modo de fornecer informações baseadas em dados.
 
-E isso é possível a partir do desenvolvimento de [algoritmos](https://www.alura.com.br/artigos/algoritmos-e-logica-de-programacao) e sistemas (lógica simbólica, redes neurais artificiais, algoritmos genéticos e sistemas especialistas) que conseguem desenvolver tarefas feitas pela inteligência humana, como:
+E isso é possível a partir do desenvolvimento de algoritmos e sistemas (lógica simbólica, redes neurais artificiais, algoritmos genéticos e sistemas especialistas) que conseguem desenvolver tarefas feitas pela inteligência humana, como:
 
 * raciocinar;
 * reconhecer padrões;
