@@ -1,6 +1,6 @@
 # Prompt
 
-Afinal, o que é um prompt? Os prompts são essas telinhas pretas onde passamos comandos. Provavelmente você já deve ter visto, mas quando começaram a surgir ferramentas de Inteligência Artificial, criou-se muita complexidade em relação a prompts e diversas maneiras de extrair qualidade das respostas obtidas. Para lidar com isso, surgiu uma nova profissão: o engenheiro de prompts.
+Os prompts são essas telinhas pretas onde passamos comandos, provavelmente você já deve ter visto, mas quando começaram a surgir ferramentas de Inteligência Artificial, criou-se muita complexidade em relação a prompts e diversas maneiras de extrair qualidade das respostas obtidas. Para lidar com isso, surgiu uma nova profissão: o engenheiro de prompts.
 
 # Engenheiros de Prompt
 
