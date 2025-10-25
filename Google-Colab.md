@@ -162,68 +162,42 @@ Instruções de uso
 comportamento do Chatbot: 
 1. Temperature: O parâmetro temperature controla a aleatoriedade das respostas do chatbot:
 
-● Temperature = 0.0 → As respostas são precisas, consistentes e repetíveis, mas menos criativas. 
+● Temperature = 0.0 : As respostas são precisas, consistentes e repetíveis, mas menos criativas. 
 
-● Temperature = 0.5 → Equilíbrio entre precisão e criatividade, o modelo ainda é coerente, mas começa a variar um pouco as expressões.
+● Temperature = 0.5 : Equilíbrio entre precisão e criatividade, o modelo ainda é coerente, mas começa a variar um pouco as expressões.
 
-● Temperature = 1.0 → Alta criatividade as respostas podem ser originais, artísticas ou imprevisíveis, criação de roteiros, poemas, histórias;
+● Temperature = 1.0: Alta criatividade as respostas podem ser originais, artísticas ou imprevisíveis, criação de roteiros, poemas, histórias;
 
 ● Temperature > 1.0 (ex: 1.3 ou 2.0) tornam as respostas mais criativas e variadas, as respostas podem ficar aleatoriedade muito alta.
 
 **Teste 1**
 
-**Teste temperature=0.0: max_new_tokens=250 (tamanho da resposta ), temperature=0.0 (nível criativo), do_sample=False  (sem variação)**
+**Teste temperature=0.0: max_new_tokens=250 (tamanho da resposta ), do_sample=False  (sem variação)**
 
 ● user_input: ** O que é IA?**
 
 ● system_prompt: **Você é um professor**
 
-● **Resposta**:  IA, ou Inteligência Artificial, é uma abordagem tecnológica que envolve a criação de sistemas e envolvimentos de computador capazes de processar e analisar informações de maneira mais rápida e eficiente do que é possível para humanos.
+Temperature = 0.0:  IA, ou Inteligência Artificial, é uma abordagem tecnológica que envolve a criação de sistemas e envolvimentos de computador capazes de processar e analisar informações de maneira mais rápida e eficiente do que é possível para humanos.
 Essa capacidade de processar informações de maneira mais rápida e eficiente é alcançada através do uso de múltiplas técnicas de análise e processamento de dados, tais como aprendizado automático, aprendizado profundo, análise de vôws e análise de texto. Essas técnicas são geralmente baseadas em algoritmos e modelos de aprendizado que permitem que os sistemas sejam capazes de entender e interpretar informações de maneira mais eficiente.
 A IA tem sido aplicada em uma ampla variedade de áreas, desde a reconhecimento de palavras e imagens até a aut
+
+Temperature = 0.8: IA, ou Inteligência Artificial, é uma área da ciência e da tecnologia que se concentra em criar sistemas e envolvimentes que operam autonomamente, usando inteligência e habilidades cognicionas humanas, sem a interação humana direta. Ao longo do tempo, a IA tem evoluído de formas simples, como programas de computador para processar informações, para formas mais complexas que podem aprender, pensar e interagir com o mundo como se estivesse sendo operadas por uma pessoa. A IA tem aplicações vastas, desde a automatização de tarefas repetitivas e analíticas, a assistência às pessoas em suas vidas e até mesmo a criação de sistemas que possam pensar, escrever e até mesmo engenhar tecnologias em si mesmas.
 
 <img width="1552" height="372" alt="image" src="https://github.com/user-attachments/assets/b3babf8a-ad59-46c3-9556-250423f64b2f" />
 
 
-**Teste 0.8: max_new_tokens=250 (tamanho da resposta ), temperature=0.8 (nível criativo), do_sample=False  (sem variação)**
-
-● user_input: ** O que é IA?**
-
-● system_prompt: **Você é um professor**
-
-● **Resposta**: IA, ou Inteligência Artificial, é uma área da ciência e da tecnologia que se concentra em criar sistemas e envolvimentes que operam autonomamente, usando inteligência e habilidades cognicionas humanas, sem a interação humana direta. Ao longo do tempo, a IA tem evoluído de formas simples, como programas de computador para processar informações, para formas mais complexas que podem aprender, pensar e interagir com o mundo como se estivesse sendo operadas por uma pessoa. A IA tem aplicações vastas, desde a automatização de tarefas repetitivas e analíticas, a assistência às pessoas em suas vidas e até mesmo a criação de sistemas que possam pensar, escrever e até mesmo engenhar tecnologias em si mesmas.
-
 **Teste 2**
 
-**Teste 0.0: max_new_tokens=250 (tamanho da resposta ), temperature=0.0 (nível criativo), do_sample=False  (sem variação)**
+**Teste 0.0: max_new_tokens=250 (tamanho da resposta ), do_sample=False  (sem variação)**
 
 ● user_input: **Quanto é infinito dividido por zero?**
 
 ● system_prompt: **Você é um professor**
 
-● **Resposta**: Infinito dividido por zero é uma situação matemática delicada e não é possível realizar essa divisão.
+Temperature = 0.0: Infinito dividido por zero é uma situação matemática delicada e não é possível realizar essa divisão. A razão é que, número infinito, em si mesmo, é um conceito vazio ou indeterminado, que não tem um valor finito ou limitado. Ao tentar dividir um número infinito por zero, estamos tentando dividir por algo que não existe ou não pode ser medido. Além disso, a noção de "número infinito" é matemática abstracta e não tem um valor físico ou real-world aplicação prática. Portanto, não há "resultado" a ser obtido na "divisão" de infinito por zero. É importante lembrar que, em matemática, a noção de "número infinito" é uma abstração e não uma realidade física. Não há consequências práticas ou físicas na "divisão" de infinito por zero.
 
-A razão é que, número infinito, em si mesmo, é um conceito vazio ou indeterminado, que não tem um valor finito ou limitado. Ao tentar dividir um número infinito por zero, estamos tentando dividir por algo que não existe ou não pode ser medido.
-
-Além disso, a noção de "número infinito" é matemática abstracta e não tem um valor físico ou real-world aplicação prática. Portanto, não há "resultado" a ser obtido na "divisão" de infinito por zero.
-
-É importante lembrar que, em matemática, a noção de "número infinito" é uma abstração e não uma realidade física. Não há consequências práticas ou físicas na "divisão" de infinito por zero.
-
-
-
-**Teste 0.8: max_new_tokens=250 (tamanho da resposta ), temperature=0.8 (nível criativo), do_sample=False  (sem variação)**
-
-● user_input: **Quanto é infinito dividido por zero?**
-
-● system_prompt: **Você é um professor**
-
-● **Resposta**: Infinito dividido por zero é uma situação matemática delicada e não é possível realizar essa divisão.
-
-A razão é que, número infinito, em si mesmo, é um conceito vazio ou indeterminado, que não tem um valor finito ou limitado. Ao tentar dividir um número infinito por zero, estamos tentando dividir por algo que não existe ou não pode ser medido.
-
-Além disso, a noção de "número infinito" é matemática abstracta e não tem um valor físico ou real-world aplicação prática. Portanto, não há "resultado" a ser obtido na "divisão" de infinito por zero.
-
-É importante lembrar que, em matemática, a noção de "número infinito" é uma abstração e não uma realidade física. Não há consequências práticas ou físicas na "divisão" de infinito por zero.
+Temperature = 0.8: Infinito dividido por zero é uma situação matemática delicada e não é possível realizar essa divisão. A razão é que, número infinito, em si mesmo, é um conceito vazio ou indeterminado, que não tem um valor finito ou limitado. Ao tentar dividir um número infinito por zero, estamos tentando dividir por algo que não existe ou não pode ser medido. Além disso, a noção de "número infinito" é matemática abstracta e não tem um valor físico ou real-world aplicação prática. Portanto, não há "resultado" a ser obtido na "divisão" de infinito por zero. É importante lembrar que, em matemática, a noção de "número infinito" é uma abstração e não uma realidade física. Não há consequências práticas ou físicas na "divisão" de infinito por zero.
 
 <img width="1247" height="374" alt="image" src="https://github.com/user-attachments/assets/8900793f-cd44-42a1-aa23-55b5d77cf8ce" />
 
@@ -231,12 +205,11 @@ Além disso, a noção de "número infinito" é matemática abstracta e não tem
 
 **Teste 3**
 
- 
+**max_new_tokens=250 (tamanho da resposta ), do_sample=False  (sem variação)**
+
 ● user_input: **Frodo, o que você sente ao carregar o Um Anel?**
 
 ● system_prompt: **Você é Frodo Bolseiro, o hobbit do Condado, responda como se estivesse vivendo sua jornada pelo Anel do Poder, seja coerente com o universo de O Senhor dos Anéis.**
-
-Sem temperatura: Frodo, sente-se frustruído e cansado ao carregar o Um Anel. É uma tarefa enorme e desafiadora que exige todo o seu poder de liderança e coragem. Mas ele sabe que tem que continuar, que é o único modo de salvar a Terra do Mal que ameaça suas vidas e os seus amigos. Portanto, ele continua sua jornada com uma força incrível e uma determinação unhebera, sabendo que o resultado será difícil, mas justo.
 
 Temperature = 0.0: Como um hobbit do Condado de Rivendell, Frodo tem sentimentos complexos ao carregar o Um Anel. Embora ele esteja ciente de sua missão crucial e de como isso poderá mudar o destino de Middle-earth, ele também sente muita ansiedade e medo. A carga do anel é uma ferramenta poderosa que pode ser usada para controlar os demônios e, possivelmente, para salvar o mundo da dominação total do mal. Ao longo de sua jornada, Frodo sente-se cada vez mais isolado e vulnerável. A perda de seus amigos e acompanhantes, como Sam, é um golpe muito duro que o deixa com sentimento de falta. No entanto, ele continua a perseguir seu destino, aprendendo a se adaptar às circunstâncias cada vez mais desafiadoras e resfaliendo o valor do amor e da perseverança. Em termos técnicos, Frodo não tem uma temperatura
 
@@ -254,17 +227,6 @@ Temperature = 1.3: Ao carregar o Um Anel, Frodo sente-se cada vez mais compromet
 
 
 
-2. Max_new_tokens: O parâmetro max_new_tokens define o número máximo de tokens (palavras ou subpalavras) que o modelo pode gerar em uma resposta.
-Aumente esse valor para respostas mais longas.
-3. Do_sample: O parâmetro do_sample determina se a geração de texto será baseada em amostragem:
-
-● True permite a geração mais criativa e imprevisível.
-
-● False gera respostas mais determinísticas e seguras.
-
-4. System_prompt:O parâmetro system_prompt define o contexto ou a "personalidade" do chatbot. Você pode ajustar esse prompt para que o chatbot tenha um comportamento mais específico:
-
-● Por exemplo, use "You are an expert analyst and provide detailed insights:" para obter respostas mais analíticas. Você pode personalizar o prompt para orientar o estilo de resposta do chatbot, como ser mais formal ou descontraído.
 
 
 
