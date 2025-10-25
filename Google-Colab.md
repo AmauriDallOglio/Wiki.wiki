@@ -36,6 +36,76 @@ Executar Trecho a Trecho do Código no Google Colab
 2. Aguarde o término da execução de cada célula antes de prosseguir para a próxima.
 3. Opcional: Uma alternativa para executar todas as células automaticamente é selecionar a seguinte opção no menu principal: “Runtime 🡪 Restart Session and Run All”
 
+**ETAPA 1: Instalação de Pacotes Necessários**
+
+Nesta primeira etapa, realizei a instalação das bibliotecas Python fundamentais para o funcionamento do chatbot. Utilizei o gerenciador de pacotes pip para baixar e instalar três bibliotecas essenciais do ecossistema de Machine Learning.
+
+<img width="1907" height="364" alt="image" src="https://github.com/user-attachments/assets/f6dadc48-d4c7-4caa-9a21-a00b33090c73" />
+
+Executei o comando de instalação **!pip install -q -U gradio transformers accelerate** que baixou automaticamente as seguintes bibliotecas e suas dependências:
+1.	Gradio (versão 4.x): Framework para criação de interfaces gráficas web interativas, permitindo que usuários finais interajam com modelos de IA sem necessidade de conhecimento técnico em programação.
+2.	Transformers: Biblioteca desenvolvida pela Hugging Face que fornece acesso a milhares de modelos pré-treinados de processamento de linguagem natural (NLP), incluindo ferramentas para tokenização e geração de texto.
+3.	Accelerate: Biblioteca de otimização que facilita a execução de modelos de deep learning em diferentes hardwares (CPU, GPU, TPU), gerenciando automaticamente a distribuição de cargas de trabalho e otimizando o uso de memória.
+
+Esta etapa é fundamental pois estabelece todo o ecossistema necessário para o projeto. Sem essas bibliotecas, seria impossível carregar o modelo de IA ou criar a interface interativa. A instalação precisa ser realizada a cada nova sessão do Google Colab, já que o ambiente é temporário e reinicia quando desconectado.
+
+**ETAPA 2: Importando o Tokenizer**
+
+Nesta etapa, importei a classe AutoTokenizer da biblioteca Transformers. Esta classe é responsável por fornecer uma interface unificada para acessar diferentes tokenizadores, adaptando-se automaticamente ao modelo específico que será utilizado.
+
+Executei o comando de instalação **from transformers import AutoTokenizer** 
+
+Realizei a importação do módulo AutoTokenizer, que é uma classe "automática" capaz de identificar e carregar o tokenizador correto baseado no nome do modelo fornecido. Essa abordagem elimina a necessidade de conhecer detalhes específicos de implementação de cada tokenizador.
+Tokenização é o processo de converter texto em sequências numéricas que modelos de IA podem processar. Um tokenizer divide o texto em unidades menores chamadas "tokens" (podem ser palavras, partes de palavras ou caracteres) e mapeia cada token para um número único no vocabulário do modelo.
+
+<img width="1915" height="319" alt="image" src="https://github.com/user-attachments/assets/10afb57c-00b2-4dc3-adee-398bc11e7094" />
+
+Entendi que a tokenização é uma etapa crucial em qualquer sistema de NLP. A qualidade e eficiência do tokenizador impactam diretamente na capacidade do modelo de compreender e gerar texto. O prefixo "Auto" na classe facilita o trabalho do desenvolvedor, abstraindo complexidades técnicas.
+
+**ETAPA 3: Carregando o Tokenizer do Zephyr-3B**
+
+Nesta etapa, instanciei e carreguei o tokenizer específico do modelo Zephyr-3B. O processo envolveu fazer download dos arquivos de configuração do tokenizer diretamente do repositório Hugging Face e inicializá-lo com os parâmetros adequados para o modelo StableLM Zephyr.
+Utilizei o método from_pretrained() para baixar e carregar o tokenizer pré-configurado do modelo 'stabilityai/stablelm-zephyr-3b'. Este tokenizer foi treinado especificamente para trabalhar com o vocabulário e estrutura do modelo Zephyr-3B.
+
+Executei o comando de instalação **tokenizer = AutoTokenizer.from_pretrained('stabilityai/stablelm-zephyr-3b')** 
+
+<img width="1905" height="414" alt="image" src="https://github.com/user-attachments/assets/60c227c2-3b67-4424-98d7-a2d714c9f4b7" />
+
+Compreendi que cada modelo de IA possui seu próprio tokenizer customizado, treinado no mesmo corpus de dados usado para treinar o modelo. Usar o tokenizer correto é essencial para que o modelo funcione adequadamente. O Hugging Face Hub facilita esse processo ao centralizar todos os componentes do modelo em um único repositório.
+
+**ETAPA 4: Importando o Modelo de Linguagem**
+
+Nesta etapa, importei a classe AutoModelForCausalLM da biblioteca Transformers. Esta classe é especializada em carregar modelos de linguagem causal, que são modelos treinados para prever a próxima palavra em uma sequência (geração autoregressiva de texto).
+
+Realizei a importação da classe que será responsável por instanciar o modelo neural Zephyr-3B. O termo "CausalLM" (Causal Language Model) indica que o modelo processa o texto de forma unidirecional, da esquerda para a direita, prevendo tokens futuros baseado no contexto anterior.
+
+Executei o comando de instalação ** from transformers import AutoModelForCausalLM ** 
+
+<img width="1858" height="286" alt="image" src="https://github.com/user-attachments/assets/bcb2a0f7-f0b2-4d3f-b32e-c2e2732049a7" />
+
+Entendi que existem diferentes arquiteturas de modelos de linguagem, cada uma otimizada para tarefas específicas. O modelo causal é o mais adequado para aplicações conversacionais pois simula o processo natural de fala humana, onde construímos frases progressivamente, palavra após palavra.
+
+**ETAPA 5: Carregando o Modelo Zephyr-3B**
+
+Nesta etapa crucial, realizei o download e carregamento completo do modelo neural Zephyr-3B na memória. Este é o "cérebro" do chatbot, contendo aproximadamente 3 bilhões de parâmetros (pesos neurais) que foram treinados em vastos datasets de texto para aprender padrões linguísticos.
+
+Utilizei o método from_pretrained() para baixar o modelo completo do repositório Stability AI no Hugging Face Hub e carregá-lo na memória, configurando parâmetros específicos para otimizar o uso de recursos computacionais.
+
+Executei o comando de instalação ** model = AutoModelForCausalLM.from_pretrained('stabilityai/stablelm-zephyr-3b', trust_remote_code=True, device_map="auto") ** 
+
+<img width="1843" height="302" alt="image" src="https://github.com/user-attachments/assets/e936be7d-c575-4cac-950d-1f8097cad60b" />
+
+Compreendi que modelos de linguagem modernos são estruturas complexas com bilhões de parâmetros, resultado de treinamento extensivo em hardware especializado. O carregamento desses modelos requer gerenciamento cuidadoso de memória e a escolha correta de parâmetros de configuração. A capacidade de usar modelos pré-treinados através do Hugging Face democratiza o acesso à IA de ponta, permitindo que desenvolvedores utilizem tecnologia que custaria milhões de dólares e meses de treinamento.
+
+**ETAPA 6: Definindo o Dispositivo de Execução**
+
+
+
+
+
+
+
+
 Interagir com o Chatbot através da Interface Gráfica Criada com Gradio:
 
 1. Após executar todas as células, uma interface gráfica será gerada utilizando a biblioteca gradio.
