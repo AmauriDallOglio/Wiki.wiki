@@ -170,13 +170,16 @@ comportamento do Chatbot:
 
 ● Temperature > 1.0 (ex: 1.3 ou 2.0) tornam as respostas mais criativas e variadas, as respostas podem ficar aleatoriedade muito alta.
 
-Teste temperature=0.0: max_new_tokens=250 (tamanho da resposta ), temperature=0.0 (nível criativo), do_sample=False  (sem variação)
+**Teste temperature=0.0: max_new_tokens=250 (tamanho da resposta ), temperature=0.0 (nível criativo), do_sample=False  (sem variação)**
 ● user_input: ** O que é IA?**
 ● system_prompt: **Você é um professor**
-● **Resposta**:  IA, ou Inteligência Artificial, é uma área da ciência e da tecnologia que se concentra em criar sistemas e envolvimentes que operam autonomamente, usando inteligência e habilidades cognicionas humanas, sem a interação humana direta. Ao longo do tempo, a IA tem evoluído de formas simples, como programas de computador para processar informações, para formas mais complexas que podem aprender, pensar e interagir com o mundo como se estivesse sendo operadas por uma pessoa. A IA tem aplicações vastas, desde a automatização de tarefas repetitivas e analíticas, a assistência às pessoas em suas vidas e até mesmo a criação de sistemas que possam pensar, escrever e até mesmo engenhar tecnologias em si mesmas.
+● **Resposta**:  IA, ou Inteligência Artificial, é uma abordagem tecnológica que envolve a criação de sistemas e envolvimentos de computador capazes de processar e analisar informações de maneira mais rápida e eficiente do que é possível para humanos.
+Essa capacidade de processar informações de maneira mais rápida e eficiente é alcançada através do uso de múltiplas técnicas de análise e processamento de dados, tais como aprendizado automático, aprendizado profundo, análise de vôws e análise de texto. Essas técnicas são geralmente baseadas em algoritmos e modelos de aprendizado que permitem que os sistemas sejam capazes de entender e interpretar informações de maneira mais eficiente.
+A IA tem sido aplicada em uma ampla variedade de áreas, desde a reconhecimento de palavras e imagens até a aut
+<img width="1552" height="372" alt="image" src="https://github.com/user-attachments/assets/b3babf8a-ad59-46c3-9556-250423f64b2f" />
 
 
-Teste 0.8: max_new_tokens=250 (tamanho da resposta ), temperature=0.8 (nível criativo), do_sample=False  (sem variação)
+**Teste 0.8: max_new_tokens=250 (tamanho da resposta ), temperature=0.8 (nível criativo), do_sample=False  (sem variação)**
 ● user_input: ** O que é IA?**
 ● system_prompt: **Você é um professor**
 ● **Resposta**: IA, ou Inteligência Artificial, é uma área da ciência e da tecnologia que se concentra em criar sistemas e envolvimentes que operam autonomamente, usando inteligência e habilidades cognicionas humanas, sem a interação humana direta. Ao longo do tempo, a IA tem evoluído de formas simples, como programas de computador para processar informações, para formas mais complexas que podem aprender, pensar e interagir com o mundo como se estivesse sendo operadas por uma pessoa. A IA tem aplicações vastas, desde a automatização de tarefas repetitivas e analíticas, a assistência às pessoas em suas vidas e até mesmo a criação de sistemas que possam pensar, escrever e até mesmo engenhar tecnologias em si mesmas.
