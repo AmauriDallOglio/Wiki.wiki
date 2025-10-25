@@ -19,11 +19,16 @@ Acessar o Google Colab
 1. Entre no Google Colab através do link: https://colab.research.google.com
 2. Faça login com sua conta Google
 
+<img width="1916" height="418" alt="image" src="https://github.com/user-attachments/assets/398ad35b-3751-4c6a-aba9-0a36e84b687a" />
+
 Importar o Script no Google Colab
 
 1. No menu superior esquerdo, clique em File (Arquivo) e depois em Upload Notebook (Carregar Notebook).
 2. Selecione o arquivo do notebook (ChatBot.ipynb) que deseja carregar para o Google Colab.
 [ChatBot (1).ipynb](https://github.com/user-attachments/files/23143187/ChatBot.1.ipynb)
+
+<img width="1913" height="557" alt="image" src="https://github.com/user-attachments/assets/08ab5010-9feb-4193-82fa-f3e861439ff4" />
+
 
 Executar Trecho a Trecho do Código no Google Colab
 
@@ -42,15 +47,25 @@ Instruções de uso
 1. Teste o chatbot digitando perguntas ou mensagens. Por exemplo: Sugestões de parâmetros que podem ser modificados para alterar o
 comportamento do Chatbot: 
 1. Temperature: O parâmetro temperature controla a aleatoriedade das respostas do chatbot:
+
 ● Valores baixos (próximos de 0) resultam em respostas mais precisas e diretas.
+
 ● Valores mais altos (próximos de 1) tornam as respostas mais criativas e variadas.
+
 2. Max_new_tokens: O parâmetro max_new_tokens define o número máximo de tokens (palavras ou subpalavras) que o modelo pode gerar em uma resposta.
 Aumente esse valor para respostas mais longas.
 3. Do_sample: O parâmetro do_sample determina se a geração de texto será baseada em amostragem:
+
 ● True permite a geração mais criativa e imprevisível.
+
 ● False gera respostas mais determinísticas e seguras.
+
 4. System_prompt:O parâmetro system_prompt define o contexto ou a "personalidade" do chatbot. Você pode ajustar esse prompt para que o chatbot tenha um comportamento mais específico:
+
 ● Por exemplo, use "You are an expert analyst and provide detailed insights:" para obter respostas mais analíticas. Você pode personalizar o prompt para orientar o estilo de resposta do chatbot, como ser mais formal ou descontraído.
+
+
+
 
 
 
