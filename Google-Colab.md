@@ -146,20 +146,15 @@ Nesta etapa final e crucial, implementei a interface gráfica completa do chatbo
 <img width="1852" height="361" alt="image" src="https://github.com/user-attachments/assets/ee19da4d-8156-4db8-b8e9-b74824ebfc15" />
 
 
-<img width="1689" height="603" alt="image" src="https://github.com/user-attachments/assets/35f3a735-36dc-4b25-a516-af4a15bf8616" />
-
-
-
-
-
-
-
-
-Interagir com o Chatbot através da Interface Gráfica Criada com Gradio:
+**Interagir com o Chatbot através da Interface Gráfica Criada com Gradio:**
 
 1. Após executar todas as células, uma interface gráfica será gerada utilizando a biblioteca gradio.
 2. Você verá um campo de texto chamado “user_input” onde poderá inserir suas perguntas e interagir com o chatbot.
 3. Digite suas perguntas na interface e o chatbot responderá com base no modelo pré-treinado Zephyr-3B.
+
+
+<img width="1689" height="603" alt="image" src="https://github.com/user-attachments/assets/35f3a735-36dc-4b25-a516-af4a15bf8616" />
+
 
 Instruções de uso
 
@@ -167,9 +162,34 @@ Instruções de uso
 comportamento do Chatbot: 
 1. Temperature: O parâmetro temperature controla a aleatoriedade das respostas do chatbot:
 
-● Valores baixos (próximos de 0) resultam em respostas mais precisas e diretas.
+● Temperature = 0.0 → As respostas são precisas, consistentes e repetíveis, mas menos criativas. 
 
-● Valores mais altos (próximos de 1) tornam as respostas mais criativas e variadas.
+● Temperature = 0.5 → Equilíbrio entre precisão e criatividade, o modelo ainda é coerente, mas começa a variar um pouco as expressões.
+
+● Temperature = 1.0 → Alta criatividade as respostas podem ser originais, artísticas ou imprevisíveis, criação de roteiros, poemas, histórias;
+
+● Temperature > 1.0 (ex: 1.3 ou 2.0) tornam as respostas mais criativas e variadas, as respostas podem ficar aleatoriedade muito alta.
+
+Teste temperature=0.0: max_new_tokens=250 (tamanho da resposta ), temperature=0.0 (nível criativo), do_sample=False  (sem variação)
+● user_input: ** O que é IA?**
+● system_prompt: **Você é um professor**
+● **Resposta**:  IA, ou Inteligência Artificial, é uma área da ciência e da tecnologia que se concentra em criar sistemas e envolvimentes que operam autonomamente, usando inteligência e habilidades cognicionas humanas, sem a interação humana direta. Ao longo do tempo, a IA tem evoluído de formas simples, como programas de computador para processar informações, para formas mais complexas que podem aprender, pensar e interagir com o mundo como se estivesse sendo operadas por uma pessoa. A IA tem aplicações vastas, desde a automatização de tarefas repetitivas e analíticas, a assistência às pessoas em suas vidas e até mesmo a criação de sistemas que possam pensar, escrever e até mesmo engenhar tecnologias em si mesmas.
+
+
+Teste 0.8: max_new_tokens=250 (tamanho da resposta ), temperature=0.8 (nível criativo), do_sample=False  (sem variação)
+● user_input: ** O que é IA?**
+● system_prompt: **Você é um professor**
+● **Resposta**: IA, ou Inteligência Artificial, é uma área da ciência e da tecnologia que se concentra em criar sistemas e envolvimentes que operam autonomamente, usando inteligência e habilidades cognicionas humanas, sem a interação humana direta. Ao longo do tempo, a IA tem evoluído de formas simples, como programas de computador para processar informações, para formas mais complexas que podem aprender, pensar e interagir com o mundo como se estivesse sendo operadas por uma pessoa. A IA tem aplicações vastas, desde a automatização de tarefas repetitivas e analíticas, a assistência às pessoas em suas vidas e até mesmo a criação de sistemas que possam pensar, escrever e até mesmo engenhar tecnologias em si mesmas.
+
+
+max_new_tokens=250 (tamanho da resposta ), temperature=0.8 (nível criativo), do_sample=False  (sem variação)
+● user_input: ** O que é IA?**
+● system_prompt: **Você é um professor**
+● **Resposta**: IA, ou Inteligência Artificial, é uma área da ciência e da tecnologia que se concentra em criar sistemas e envolvimentes que operam autonomamente, usando inteligência e habilidades cognicionas humanas, sem a interação humana direta. Ao longo do tempo, a IA tem evoluído de formas simples, como programas de computador para processar informações, para formas mais complexas que podem aprender, pensar e interagir com o mundo como se estivesse sendo operadas por uma pessoa. A IA tem aplicações vastas, desde a automatização de tarefas repetitivas e analíticas, a assistência às pessoas em suas vidas e até mesmo a criação de sistemas que possam pensar, escrever e até mesmo engenhar tecnologias em si mesmas.
+
+
+
+
 
 2. Max_new_tokens: O parâmetro max_new_tokens define o número máximo de tokens (palavras ou subpalavras) que o modelo pode gerar em uma resposta.
 Aumente esse valor para respostas mais longas.
