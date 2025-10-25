@@ -99,6 +99,55 @@ Compreendi que modelos de linguagem modernos são estruturas complexas com bilh�
 
 **ETAPA 6: Definindo o Dispositivo de Execução**
 
+Nesta etapa, configurei o dispositivo computacional (hardware) onde o modelo será executado. Implementei uma lógica condicional para detectar automaticamente a disponibilidade de GPU CUDA e alocar o modelo no dispositivo mais apropriado, otimizando assim o desempenho do chatbot.
+
+Importei a biblioteca PyTorch e utilizei sua API para verificar a disponibilidade de aceleração por GPU. Em seguida, movi o modelo carregado para o dispositivo selecionado, garantindo que todas as operações subsequentes utilizem o hardware mais eficiente disponível.
+
+Executei o comando de instalação **import torch device = "cuda" if torch.cuda.is_available() else "cpu" model.to(device)**
+
+<img width="1897" height="577" alt="image" src="https://github.com/user-attachments/assets/47e576ab-b033-428d-8c84-b77a06cd3ded" />
+
+Entendi que a escolha do dispositivo de execução é crucial para a viabilidade prática de aplicações de IA. GPUs, com sua arquitetura massivamente paralela, são especialmente adequadas para operações matriciais intensivas que dominam o processamento de redes neurais. O Google Colab fornece acesso gratuito a GPUs Tesla T4, democratizando o desenvolvimento de IA ao eliminar a necessidade de hardware especializado local. A capacidade de detectar automaticamente o hardware disponível torna o código portátil e adaptável a diferentes ambientes de execução.
+
+**ETAPA 7: Definindo a Classe ChatBot**
+
+Nesta etapa fundamental, implementei uma classe Python que encapsula toda a lógica de funcionamento do chatbot. A classe ChatBot organiza o código de forma orientada a objetos, facilitando a manutenção, reutilização e compreensão do fluxo de conversação. Esta estrutura contém métodos para inicialização e geração de respostas baseadas em entrada do usuário.
+
+<img width="1853" height="585" alt="image" src="https://github.com/user-attachments/assets/65bbac1c-886c-4514-9a96-bf147b0ba45d" />
+
+Compreendi que a estrutura de classes em Python permite organizar código complexo de forma modular e reutilizável. O método predict encapsula todo o pipeline de geração de texto em uma interface simples, abstraindo a complexidade técnica subjacente. Os parâmetros temperature, max_new_tokens e do_sample oferecem controle fino sobre o comportamento do modelo, permitindo adaptar as respostas para diferentes contextos e necessidades. A gestão adequada de memória através de del e empty_cache() é essencial para manter o chatbot funcionando estabelmente em sessões longas.
+
+**ETAPA 8: Inicializando o ChatBot**
+
+Nesta etapa, criei uma instância concreta da classe ChatBot definida anteriormente. Este processo, conhecido como "instanciação", transforma a definição abstrata da classe em um objeto funcional e utilizável na memória, pronto para processar perguntas e gerar respostas.
+
+Executei a instanciação da classe ChatBot através do operador de chamada (), que invoca automaticamente o método construtor __init__() definido na classe, inicializando todos os atributos necessários.
+
+<img width="1886" height="193" alt="image" src="https://github.com/user-attachments/assets/3c49962e-7d99-4b09-9212-50beee8551be" />
+
+Compreendi que a instanciação é o processo que transforma código abstrato em funcionalidade concreta. Criar uma instância de uma classe é como transformar um projeto arquitetônico (classe) em uma casa real (objeto). O objeto bot agora existe na memória e pode ser utilizado para processar perguntas reais. A separação entre definição e instanciação permite criar múltiplos chatbots independentes a partir da mesma classe, cada um com seu próprio estado e histórico.
+
+
+**ETAPA 9: Importando a Biblioteca Gradio**
+
+Nesta etapa, importei a biblioteca Gradio, um framework de código aberto especializado em criar interfaces de usuário web para modelos de machine learning. Gradio permite transformar funções Python em aplicações web interativas com poucas linhas de código, eliminando a necessidade de conhecimento em desenvolvimento web front-end.
+
+Realizei a importação da biblioteca Gradio usando um alias conveniente (gr), import gradio as gr, que é uma convenção da comunidade Python para facilitar a escrita e leitura do código ao referenciar componentes da biblioteca.
+
+<img width="1861" height="396" alt="image" src="https://github.com/user-attachments/assets/ade950c4-882c-41bd-a1f9-5683ce99e7ee" />
+
+Compreendi que o Gradio é uma ferramenta que abstrai toda a complexidade de desenvolvimento web, permitindo que cientistas de dados e desenvolvedores de IA criem interfaces profissionais rapidamente. A convenção de usar gr como alias torna o código mais limpo e alinha-se com as melhores práticas da comunidade. O Gradio democratiza o acesso a modelos de IA ao permitir que não-programadores interajam com aplicações complexas através de interfaces intuitivas.
+
+
+**ETAPA 10: Criando a Interface do ChatBot**
+
+Nesta etapa final e crucial, implementei a interface gráfica completa do chatbot utilizando o framework Gradio. Criei uma aplicação web interativa que conecta todos os componentes desenvolvidos anteriormente (tokenizer, modelo, classe ChatBot) a uma interface amigável e acessível através do navegador, permitindo que usuários interajam naturalmente com o modelo de IA sem necessidade de conhecimento técnico.
+
+<img width="1852" height="361" alt="image" src="https://github.com/user-attachments/assets/ee19da4d-8156-4db8-b8e9-b74824ebfc15" />
+
+
+<img width="1689" height="603" alt="image" src="https://github.com/user-attachments/assets/35f3a735-36dc-4b25-a516-af4a15bf8616" />
+
 
 
 
