@@ -22,8 +22,8 @@ Esta Wiki foi construída com base em:
 ## Autor
 
 **Amauri Dall’Oglio**  
-💻 Desenvolvedor .NET | ⚙️ Arquiteto de Software | 🤖 Explorador de IA  
-📎 [Perfil GitHub](https://github.com/AmauriDallOglio)
+ Desenvolvedor .NET |  Arquiteto de Software |  Explorador de IA  
+ [Perfil GitHub](https://github.com/AmauriDallOglio)
 
 ---
 
