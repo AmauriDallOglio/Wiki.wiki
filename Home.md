@@ -7,7 +7,7 @@ Este espaço reúne o conteúdo técnico e conceitual estudado ao longo de proje
 
 ---
 
-## 🧩 Metodologia
+## Metodologia
 
 Esta Wiki foi construída com base em:
 - **Estudos de caso reais** em ambientes de desenvolvimento .NET e C#  
@@ -15,11 +15,11 @@ Esta Wiki foi construída com base em:
 - **Técnicas de IA generativa e análise de linguagem natural**  
 - **Organização modular de conhecimento** para fácil expansão
 
-> ✨ Cada página da Wiki é independente e pode ser lida separadamente, permitindo revisões rápidas e aprendizado contínuo.
+> Cada página da Wiki é independente e pode ser lida separadamente, permitindo revisões rápidas e aprendizado contínuo.
 
 ---
 
-## ✍️ Autor
+## Autor
 
 **Amauri Dall’Oglio**  
 💻 Desenvolvedor .NET | ⚙️ Arquiteto de Software | 🤖 Explorador de IA  
