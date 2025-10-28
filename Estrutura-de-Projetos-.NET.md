@@ -91,9 +91,62 @@ IHttpClientFactory . * Use IHttpClientFactory : Em aplicações ASP.NET Core, se
 # Serialização e deserialização JSON
 
 Para trabalhar com APIs RESTful, é essencial converter objetos C# para JSON (serialização) e JSON para objetos C# (deserialização). O .NET 5+ inclui
-System.Text.Json como a biblioteca padrão, que é de alto desempenho e eficiente. Alternativamente, Newtonsoft.Json (Json.NET) é uma opção popular e madura.  Para consumir APIs que exigem autenticação, você pode configurar o HttpClient para incluir os cabeçalhos de autenticação necessários. Impotante saber ao consumir APIs HTTP em aplicações .NET usando a classe HttpClient . Cobrimos a importância de reutilizar instâncias de HttpClient e
-a melhor prática de usar IHttpClientFactory em aplicações ASP.NET Core para gerenciar a vida útil e a configuração dos clientes HTTP. Exploramos como realizar diferentes tipos de requisições (GET, POST, PUT, DELETE), como serializar e deserializar dados JSON usando System.Text.Json , e a importância do tratamento robusto de erros e timeouts. Finalmente, vimos como configurar a autenticação para acessar APIs protegidas. Com este conhecimento, você está bem equipado para integrar sua aplicação .NET com uma variedade de serviços externos.
+System.Text.Json como a biblioteca padrão, que é de alto desempenho e eficiente. Alternativamente, Newtonsoft.Json (Json.NET) é uma opção popular e madura.  Para consumir APIs que exigem autenticação, você pode configurar o HttpClient para incluir os cabeçalhos de autenticação necessários. Impotante saber ao consumir APIs HTTP em aplicações .NET usando a classe HttpClient . 
 
+Cobrimos a importância de reutilizar instâncias de HttpClient e a melhor prática de usar IHttpClientFactory em aplicações ASP.NET Core para gerenciar a vida útil e a configuração dos clientes HTTP. Exploramos como realizar diferentes tipos de requisições (GET, POST, PUT, DELETE), como serializar e deserializar dados JSON usando System.Text.Json , e a importância do tratamento robusto de erros e timeouts. Finalmente, vimos como configurar a autenticação para acessar APIs protegidas. Com este conhecimento, você está bem equipado para integrar sua aplicação .NET com uma variedade de serviços externos.
 
+# Testes Unitários com xUnit ou MSTest
+
+Testes unitários são uma parte fundamental do desenvolvimento de software moderno. Eles permitem verificar se pequenas unidades de código (métodos, classes) funcionam como esperado, de forma isolada. Isso ajuda a identificar bugs precocemente, facilita a refatoração e garante a qualidade e a manutenibilidade do código. Neste capítulo, focaremos em como escrever testes unitários em .NET usando frameworks populares como xUnit ou MSTest.
+
+xUnit.net é um framework de teste de unidade gratuito, de código aberto e orientado à comunidade para .NET. É uma escolha popular devido à sua simplicidade e extensibilidade. Para usá-lo, você precisa criar um projeto de teste e adicionar os pacotes NuGet necessários.
+
+## Estrutura de um teste unitário
+
+Um teste unitário geralmente segue o padrão Arrange-Act-Assert (AAA):
+
+* Arrange (Preparar): Configure o ambiente de teste, inicialize objetos, prepare dados de entrada.
+* Act (Agir): Execute a ação que você deseja testar (chame o método ou a função).
+* Assert (Verificar): Verifique se o resultado da ação é o esperado
+
+## Testes de integração
+
+Enquanto testes unitários focam em unidades isoladas, testes de integração verificam a interação entre diferentes componentes ou camadas da aplicação (e.g., serviço de aplicação com repositório, ou API com banco de dados). Eles são mais lentos que os testes unitários, mas fornecem maior confiança na funcionalidade geral do sistema.Em ASP.NET Core, é comum usar WebApplicationFactory<TStartup> para criar um servidor de teste em memória que pode ser usado para enviar requisições HTTP para sua API, simulando um ambiente real sem a necessidade de implantar a aplicação.
+
+A importância dos testes unitários para a qualidade e manutenibilidade do software. Configuramos um projeto de teste xUnit e aprendemos
+a estruturar testes usando o padrão Arrange-Act-Assert. Exploramos como usar a biblioteca Moq para simular dependências e isolar unidades de código, tornando os testes mais focados e rápidos. Além disso, abordamos brevemente os testes de integração com WebApplicationFactory para verificar a interação entre componentes e a importância da métrica de cobertura de código. Dominar essas técnicas de teste é crucial para construir aplicações .NET robustas e confiáveis.
+
+# Persistência com Entity Framework Core
+
+Persistência de dados é a capacidade de armazenar e recuperar informações de forma duradoura, geralmente em um banco de dados. No ecossistema .NET, o Entity Framework Core (EF Core) é o Object-Relational Mapper (ORM) oficial e mais popular. Um ORM permite que você interaja com o banco de dados usando objetos C# e LINQ (Language Integrated Query), em vez de escrever SQL diretamente. Isso acelera o desenvolvimento e torna o código mais fácil de manter.
+
+Um ORM (Object-Relational Mapper) é uma ferramenta que mapeia objetos de um domínio de aplicação para tabelas em um banco de dados relacional. Ele atua como uma ponte entre o mundo orientado a objetos da sua aplicação e o mundo relacional do banco de dados.
+
+# Configuração do Entity Framework Core
+
+Para usar o EF Core em seu projeto, você precisará instalar os pacotes NuGet apropriados e configurar o contexto do banco de dados.
+
+O DbContext é a ponte principal entre suas entidades de domínio e o banco de dados. Ele representa uma sessão com o banco de dados e permite que você consulte e salve dados.
+
+Em uma aplicação ASP.NET Core, você registra o DbContext no sistema de injeção de dependência, geralmente no Program.cs (ou Startup.cs ).
+
+# Code First vs Database First
+
+O EF Core suporta dois fluxos de trabalho principais para interagir com o banco de dados:
+* Code First: Você define seu modelo de domínio (suas classes C#) primeiro, e o EF Core gera o esquema do banco de dados (tabelas, colunas, relacionamentos) com base nesse modelo. Este é o fluxo de trabalho mais comum e recomendado para novos projetos.
+* Database First: Você tem um banco de dados existente, e o EF Core gera as classes C# (entidades e DbContext ) a partir desse esquema. Útil para integrar aplicações com bancos de dados legados.
+
+# Migrations
+
+Migrations (Migrações) são uma funcionalidade do EF Core que permite gerenciar alterações no esquema do banco de dados de forma incremental e controlada. Cadamigração representa um conjunto de alterações (ex: adicionar uma nova tabela, adicionar uma coluna) que podem ser aplicadas ao banco de dados.
+
+No terminal, na pasta do projeto que contém o DbContext (ex: MinhaApp.Infrastructure ), execute: dotnet ef migrations add InitialCreate
+Este comando criará uma nova pasta Migrations no seu projeto, contendo arquivos C# que descrev em as operações de banco de dados necessárias para criar ou atualizar o esquema.
+
+Aplicar a migração ao banco de dados, para aplicar as alterações ao banco de dados, execute: dotnet ef database update . Este comando criará o banco de dados (se não existir) e aplicará todas as migrações pendentes. Você pode executar este comando em qualquer ambiente (desenvolvimento, produção).
+
+Para reverter para uma migração anterior (ou remover todas as migrações e o banco de dados), você pode especificar o nome da migração de destino:
+dotnet ef database update NomeDaMigracaoAnterior
+dotnet ef database update 0
 
 
