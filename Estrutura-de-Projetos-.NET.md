@@ -149,4 +149,155 @@ Para reverter para uma migração anterior (ou remover todas as migrações e o 
 dotnet ef database update NomeDaMigracaoAnterior
 dotnet ef database update 0
 
+# Relacionamentos entre entidades
+
+O EF Core é excelente em gerenciar relacionamentos entre entidades (um-para-um, um-para-muitos, muitos-para-muitos). Você define esses relacionamentos em suas classes de entidade C# usando propriedades de navegação e chaves estrangeiras.
+
+Um-para-Muitos (One-to-Many): Uma Categoria pode ter muitos Produtos , mas um Produto pertence a apenas uma Categoria .
+Por padrão, o EF Core não carrega automaticamente os dados relacionados (propriedades de navegação). Você precisa especificar como deseja carregá-los:
+* Eager Loading ( .Include() ): Carrega os dados relacionados como parte da consulta principal.
+* Explicit Loading ( .Entry().Reference().Load() ou .Collection().Load() ): Carrega os dados relacionados explicitamente após a entidade principal já ter
+sido carregada.
+* Lazy Loading (requer pacotes adicionais): Carrega os dados relacionados automaticamente quando a propriedade de navegação é acessada pela primeira
+vez. Requer o pacote Microsoft.EntityFrameworkCore.Proxies e que as propriedades de navegação sejam virtual .
+
+Embora o EF Core seja poderoso, é importante estar ciente de como otimizar seu desempenho para aplicações de alta escala.
+* Evite N+1 Problem: Ocorre quando você carrega uma lista de entidades e depois itera sobre elas para carregar seus relacionamentos individualmente, resultando em N+1 consultas ao banco de dados. Use Include() para Eager Loading.
+* Use AsNoTracking() para consultas somente leitura: Se você não pretende modificar as entidades retornadas por uma consulta, use AsNoTracking() . Isso
+impede que o EF Core rastreie as entidades, melhorando o desempenho.
+* Projeções com Select() : Em vez de carregar entidades inteiras, projete apenas as colunas que você realmente precisa usando Select() . Isso reduz a
+quantidade de dados transferidos do banco de dados.
+* Batching de Comandos: O EF Core agrupa automaticamente várias operações SaveChanges() em um único roundtrip ao banco de dados quando possível. No
+entanto, para grandes volumes de dados, considere usar bibliotecas de extensão para batching explícito ou operações em massa.
+* Indexação: Certifique-se de que as colunas usadas em WHERE clauses e JOIN s estejam indexadas no banco de dados para consultas rápidas.
+
+O Entity Framework Core, o ORM padrão para .NET. Entendemos o papel de um ORM e seus benefícios. Aprendemos a configurar o EF Core em um projeto, criando um DbContext e registrando-o no sistema de injeção de dependência. Exploramos o fluxo de trabalho Code First e a importância das Migrações para gerenciar o esquema do banco de dados. Dominamos as operações CRUD básicas  e como o EF Core lida com relacionamentos entre entidades. Finalmente, discutimos
+dicas essenciais de performance e otimização para garantir que suas aplicações com EF Core sejam eficientes e escaláveis. Com o EF Core, você pode  interagir com bancos de dados de forma produtiva e orientada a objetos.
+
+# Injeção de Dependência na prática
+
+o padrão de Injeção de Dependência (DI) como uma forma de desacoplar componentes e tornar o código mais testável e modular. Neste capítulo, aprofundaremos na aplicação prática da Injeção de Dependência no ecossistema .NET, focando no container de DI embutido no .NET Core e ASP.NET Core,
+nos diferentes ciclos de vida dos serviços e nas melhores práticas.
+
+Relembrando, a Injeção de Dependência é um padrão de design que implementa a Inversão de Controle (IoC). Em vez de uma classe criar suas próprias dependências, elas são fornecidas (injetadas) externamente. Isso pode ser feito através do construtor (injeção de construtor, a mais comum e recomendada), de propriedades (injeção de propriedade) ou de métodos (injeção de método).
+
+O .NET Core e o ASP.NET Core vêm com um container de Injeção de Dependência embutido, que é um software responsável por gerenciar a criação e o ciclo de vida das dependências. Você registra seus serviços (classes que fornecem funcionalidades) no container, e ele se encarrega de injetá-los onde forem necessários.
+
+# Container de DI nativo do .NET
+
+O container de DI do .NET é acessível através da interface IServiceCollection no Program.cs (ou Startup.cs em versões mais antigas do ASP.NET Core). É aqui que você registra seus serviços e suas implementações.
+
+# Ciclos de vida (Singleton, Scoped, Transient)
+
+Ao registrar um serviço no container de DI, você especifica seu ciclo de vida, que determina como e quando as instâncias desse serviço serão criadas e reutilizadas. Os três ciclos de vida principais são:
+
+* Transient ( AddTransient<TService, TImplementation>() ): Criação: Uma nova instância do serviço é criada a cada vez que é solicitada. Isso significa que se você injetar um serviço Transient em dois lugares diferentes dentro da mesma requisição HTTP, você obterá duas instâncias distintas. 
+Uso: Ideal para serviços leves, sem estado, que não precisam compartilhar dados entre diferentes consumidores ou requisições. Exemplos:validadores, serviços de cálculo simples.
+
+* Scoped ( AddScoped<TService, TImplementation>() ): Criação: Uma nova instância do serviço é criada uma vez por escopo. Em aplicações web, um escopo geralmente corresponde a uma única requisição HTTP. A mesma instância será reutilizada dentro da mesma requisição, mas uma nova instância será criada para cada nova requisição. Uso: Ideal para serviços que precisam manter algum estado dentro do contexto de uma única operação (como uma requisição web) ou que dependem de outros serviços Scoped ou Singleton . Exemplos: contextos de banco de dados (como DbContext do EF Core), serviços de repositório.
+
+* Singleton ( AddSingleton<TService, TImplementation>() ): Criação: Uma única instância do serviço é criada na primeira vez que é solicitada (ou quando o aplicativo inicia, dependendo da configuração) e reutilizada por toda a vida útil da aplicação. Todos os consumidores receberão a mesma instância. Uso: Ideal para serviços que são caros para criar, que não possuem estado por requisição, ou que precisam compartilhar estado globalmente. Exemplos: serviços de configuração, caches em memória, loggers. 
+
+Uma dependência Singleton pode consumir serviços Singleton . Uma dependência Scoped pode consumir serviços Scoped e Singleton . Uma dependência Transient pode consumir serviços Transient , Scoped e Singleton . Nunca injete um serviço com ciclo de vida mais curto em um serviço com ciclo de  vida mais longo (ex: injetar Scoped em Singleton , ou Transient em Scoped ou Singleton ), pois isso pode levar a problemas de estado obsoleto ou vazamento de recursos.
+
+# Registrando serviços
+
+* Existem várias maneiras de registrar serviços no container de DI: Por Interface e Implementação: A forma mais comum, onde você mapeia uma interface para uma implementação concreta. csharp builder.Services.AddScoped<IProdutoRepository, ProdutoRepository>();
+
+* Por Tipo Concreto: Se uma classe não tiver uma interface e você quiser registrá-la diretamente. csharp  uilder.Services.AddTransient<MinhaClasseUtilitaria>(); 
+
+* Com Fábrica de Instância: Quando a criação da instância requer lógica mais complexa. csharp builder.Services.AddSingleton<IMyService>(provider => { var config = provider.GetRequiredService<IConfiguration>(); var connectionString = config.GetConnectionString("DefaultConnection"); return new MyService(connectionString); });
+
+* Registros em Massa (Extension Methods): Para organizar o registro de serviços, é comum criar métodos de extensão para IServiceCollection .
+
+# Injeção em controllers e serviços
+
+Uma vez que os serviços são registrados, o container de DI se encarrega de injetá-los onde forem solicitados. A forma mais comum é a injeção via construtor.
+
+O container de DI resolve automaticamente a cadeia de dependências. Se ProdutoService depende de IProdutoRepository e ILoggerService , e  IProdutoRepository depende de AppDbContext , o container construirá toda essa árvore de objetos para você.
+
+Injeção de Construtor: Prefira a injeção de construtor. Ela torna as dependências de uma classe explícitas e garante que a classe esteja em um
+estado válido após a construção.
+* Injetar Interfaces, não Implementações: Sempre que possível, injete interfaces ( IEmailService ) em vez de classes concretas ( EmailService ). Isso promove o desacoplamento e facilita a troca de implementações (por exemplo, para testes).
+* Princípio da Responsabilidade Única (SRP): Classes com muitas dependências injetadas (muitos parâmetros no construtor) podem indicar que a classe tem
+muitas responsabilidades. Considere refatorar e dividir a classe.
+*  Evite o Service Locator Anti-Pattern: Não use provider.GetService<T>() ou provider.GetRequiredService<T>() diretamente dentro da lógica de negócio
+da sua aplicação. Isso esconde as dependências e dificulta a testabilidade. Use-o apenas no ponto de composição (onde você registra os serviços) ou em cenários muito específicos como factories complexas.Ciclos de Vida Adequados: Escolha o ciclo de vida correto para cada serviço. Um erro comum é usar * * * Singleton para serviços que deveriam ser Scoped ou Transient , o que pode levar a problemas de concorrência e estado obsoleto.
+* Registro de Serviços por Convenção: Para projetos grandes, considere usar bibliotecas que ajudam a registrar serviços por convenção (ex: todos os serviços que implementam IService são registrados automaticamente), reduzindo o código boilerplate.
+
+Na aplicação prática da Injeção de Dependência no .NET. Vimos como o container de DI nativo do .NET Core facilita o gerenciamento de dependências, e a importância de escolher o ciclo de vida correto (Transient, Scoped, Singleton) para cada serviço. Exploramos as diferentes formas de registrar serviços e
+como eles são injetados automaticamente em controllers e outras classes. Finalmente, discutimos as melhores práticas para usar a DI de forma eficaz,
+garantindo que suas aplicações sejam modulares, testáveis e fáceis de manter. A Injeção de Dependência é uma ferramenta poderosa que, quando bem utilizada, eleva significativamente a qualidade do seu código .NET.
+
+# Configuração de Aplicações (appsettings.json)
+
+Gerenciar a configuração de uma aplicação de forma eficaz é crucial para o desenvolvimento, implantação e manutenção de software. As aplicações precisam de diferentes configurações para diferentes ambientes (desenvolvimento, homologação, produção), e essas configurações não devem estar codificadas diretamente no códigofonte. O .NET fornece um sistema de configuração flexível e extensível que permite ler configurações de várias fontes, como arquivos JSON, variáveis de ambiente e argumentos de linha de comando.
+
+O sistema de configuração do .NET é baseado em um conjunto de provedores de configuração. Cada provedor lê dados de configuração de uma fonte específica e os expõe como um conjunto de pares chave-valor. O sistema pode combinarconfigurações de múltiplos provedores, e os provedores adicionados posteriormente têm precedência sobre os anteriores. As fontes de configuração mais comuns, na ordem padrão de precedência (da menor para a maior), são:
+1. appsettings.json
+2. appsettings.{Environment}.json (ex: appsettings.Development.json )
+3. Segredos do usuário (User Secrets) - apenas em ambiente de desenvolvimento
+4. Variáveis de ambiente
+5. Argumentos de linha de comando
+
+Isso significa que uma variável de ambiente pode sobrescrever uma configuração de um arquivo appsettings.json , o que é muito útil para ambientes de contêineres e nuvem.
+
+O arquivo appsettings.json é a forma mais comum de armazenar configurações em aplicações .NET. É um arquivo JSON que pode conter uma estrutura hierárquica de configurações.
+
+Para acessar essas configurações, você pode usar a interface IConfiguration , que é registrada automaticamente no container de DI.
+
+É uma prática comum ter diferentes configurações para diferentes ambientes. O .NET facilita isso com arquivos appsettings.{Environment}.json , onde {Environment} é o nome do ambiente atual (ex: Development , Staging , Production ). O ambiente é determinado pela variável de ambiente  SPNETCORE_ENVIRONMENT . Se esta variável não for definida, o padrão é Production .
+
+Variáveis de ambiente são uma forma poderosa de fornecer configurações, especialmente em ambientes de contêineres (Docker) e serviços de nuvem (Azure,
+AWS). Elas têm precedência sobre os arquivos appsettings.json . Para sobrescrever uma configuração hierárquica, você usa um duplo sublinhado ( __ )
+para representar o separador.
+
+Embora você possa injetar IConfiguration diretamente, isso pode levar a um acoplamento forte com o sistema de configuração. O Options Pattern é uma
+abordagem mais robusta e fortemente tipada para gerenciar configurações. Ele envolve a criação de classes C# que representam seções do seu arquivo de
+configuração.
+
+Você pode injetar IOptions<T> , IOptionsSnapshot<T> ou IOptionsMonitor<T> .
+* IOptions<T> : É registrado como Singleton e não reflete alterações no arquivo de configuração após a inicialização da aplicação.
+* IOptionsSnapshot<T> : É registrado como Scoped e recarrega a configuração a cada nova requisição. Útil para configurações que podem mudar.
+* IOptionsMonitor<T> : É registrado como Singleton e pode ser notificado sobre alterações na configuração em tempo real.
+
+Benefícios do Options Pattern: * Fortemente tipado: Evita erros de digitação em chaves de configuração. * Desacoplado: A classe que consome as configurações não sabe de onde elas vêm. * Validável: Você pode adicionar validações à sua classe de opções para garantir que as configurações sejam válidas na inicialização.
+
+Nunca armazene segredos (senhas, chaves de API, strings de conexão com credenciais) diretamente em arquivos appsettings.json que são versionados no
+controle de código-fonte (Git).
+
+User Secrets (Segredos do Usuário): Durante o desenvolvimento, o .NET fornece uma ferramenta para armazenar segredos em um arquivo JSON fora da
+pasta do projeto, em seu perfil de usuário.
+
+O sistema de configuração flexível do .NET. Aprendemos a usar arquivos appsettings.json para configurações hierárquicas e como sobrescrevê-las com configurações específicas de ambiente e variáveis de ambiente. Aprofundamos no Options Pattern, uma prática recomendada para consumir configurações de forma fortemente tipada e desacoplada. Finalmente, enfatizamos a importância de nunca armazenar segredos no controle de código-fonte e discutimos alternativas seguras como User Secrets e serviços de gerenciamento de segredos na nuvem. Um gerenciamento de configuração adequado é essencial para construir aplicações seguras, flexíveis e fáceis de implantar.
+
+# Deploy local com Docker
+
+Docker é uma plataforma de contêineres que permite empacotar uma aplicação e todas as suas dependências em um ambiente isolado e portátil, chamado contêiner. Isso garante que a aplicação funcione de forma consistente em qualquer ambiente, desde o desenvolvimento local até a produção. Para desenvolvedores .NET, o Docker se tornou uma ferramenta indispensável para simplificar o deploy, o desenvolvimento e a colaboração. Neste capítulo, exploraremos como conteinerizar aplicações .NET e gerenciá-las localmente com Docker.
+
+Tradicionalmente, as aplicações eram implantadas em máquinas virtuais (VMs), que virtualizam o hardware e executam um sistema operacional completo para cada aplicação. Contêineres, por outro lado, virtualizam o sistema operacional,compartilhando o kernel do host. Isso os torna muito mais leves, rápidos para iniciar e mais eficientes em termos de recursos do que as VMs.
+
+Componentes do Docker:
+
+* Dockerfile: Um arquivo de texto que contém instruções para construir uma imagem Docker. Ele define o ambiente, as dependências e como a aplicação deve ser executada.
+* Imagem Docker: Um template somente leitura que contém o código da aplicação, bibliotecas, dependências e configurações. Imagens são construídas a partir de Dockerfiles. 
+* Contêiner Docker: Uma instância executável de uma imagem Docker. É um ambiente isolado onde sua aplicação é executada.
+* Docker Hub/Registries: Repositórios para armazenar e compartilhar imagens Docker (públicas ou privadas).
+
+Um Dockerfile é um script que automatiza o processo de criação de uma imagem Docker. Para aplicações .NET, geralmente usamos um Dockerfile multi-stage build para otimizar o tamanho da imagem final e o tempo de build.
+
+Explicação do Dockerfile:
+* FROM : Define a imagem base. Usamos dotnet/sdk para o estágio de build (que inclui o SDK para compilar) e dotnet/aspnet para o estágio final (que é menor e contém apenas o runtime).
+* WORKDIR : Define o diretório de trabalho dentro da imagem. 
+* COPY : Copia arquivos do host para a imagem. A ordem é importante para otimizar o cache do Docker. Copiamos os arquivos .csproj primeiro para restaurar as dependências. Se apenas os .csproj mudarem, o Docker pode reutilizar a camada de cache para dotnet restore . Depois copiamos o restante do código.
+* RUN : Executa comandos dentro da imagem (ex: dotnet restore , dotnet build , dotnet publish ).
+* EXPOSE : Informa ao Docker que o contêiner escuta na porta especificada em tempo de execução. Não publica a porta, apenas documenta.
+* ENTRYPOINT : Define o comando que será executado quando o contêiner for iniciado.
+
+Docker Compose é uma ferramenta para definir e executar aplicações Docker multicontêiner. Com o Compose, você usa um arquivo YAML para configurar os serviços da sua aplicação, e então pode iniciar todos eles com um único comando. É ideal para ambientes de desenvolvimento local.
+
+o mundo do Docker e como ele se integra ao desenvolvimento .NET. Entendemos a diferença entre contêineres e máquinas virtuais e os componentes essenciais do Docker. Aprendemos a criar Dockerfiles otimizados para aplicações .NET usando multi-stage builds e como usar o Docker Compose para orquestrar aplicações multi-contêiner em ambientes de desenvolvimento local. Discutimos as melhores práticas para conteinerização de aplicações .NET e,finalmente, vimos como depurar aplicações .NET rodando em contêineres diretamente do Visual Studio Code. O domínio do Docker é uma habilidade valiosa que simplifica o ciclo de vida de desenvolvimento e implantação de suas aplicações .NET.
+
+Desde os fundamentos da plataforma e da linguagem C# até tópicos mais avançados como padrões de projeto, arquitetura em camadas, persistência de dados com Entity Framework Core, consumo  de APIs HTTP, testes unitários, injeção de dependência, gerenciamento de configuração e deploy com Docker.
+Esperamos que esta apostila tenha fornecido uma base sólida e prática para você construir aplicações .NET robustas, eficientes e de alta qualidade. O ecossistema .NET é vasto e está em constante evolução, e a chave para o sucesso é a aprendizagem contínua e a aplicação prática dos conhecimentos adquiridos. Lembre-se de que a teoria é importante, mas a prática é fundamental. Encorajamos você a experimentar os exemplos de código, construir seus próprios projetos e explorar as diversas ferramentas e recursos que o .NET e o Visual Studio Code oferecem. A comunidade .NET é vibrante e acolhedora, e há uma infinidade de recursos online, documentação oficial e fóruns para ajudá-lo em sua jornada.
 
