@@ -151,6 +151,61 @@ dotnet ef database update 0
 
 # Relacionamentos entre entidades
 
+A entidade representa um objeto de negócio no sistema, como um Usuário , Produto ou Pedido . Ela deve conter as propriedades que descrevem seus atributos e, opcionalmente, métodos que encapsulam o comportamento relacionado a esses atributos. No contexto de um banco de dados, a entidade geralmente  orresponde a uma tabela, e sua correta modelagem é fundamental para a integridade e funcionalidade do sistema.
+
+O mapeamento é o processo de configurar como as propriedades de uma entidade são persistidas no banco de dados. Isso inclui a definição de nomes de tabelas, nomes de colunas, tipos de dados, chaves primárias, chaves estrangeiras, índices e outras configurações específicas do banco de dados. Em ORMs (Object-Relational Mappers) como o Entity Framework Core, o mapeamento é crucial para que o ORM saiba como traduzir objetos C# para registros de banco de dados e vice-versa, garantindo a correta representação dos dados entre as camadas da aplicação.
+
+Em aplicações que utilizam ORMs como o Entity Framework Core, o contexto de banco de dados ( DbContext ) é a ponte entre a aplicação e o banco de dados. Ele gerencia as sessões de banco de dados, rastreia as entidades, e permite a execução de operações CRUD (Create, Read, Update, Delete). Para sistemas complexos, pode ser benéfico dividir o DbContext em contextos menores e mais especializados, cada um focado em um tipo específico de operação ou domínio, promovendo uma arquitetura mais limpa e escalável.
+
+O GenericoContexto pode ser utilizado para operações de leitura e escrita que não exigem um controle transacional muito granular ou que são comuns a diversas partes do sistema. Ele pode ser o contexto padrão para a maioria das operações de consulta e persistência de dados, oferecendo uma abordagem mais generalista. 
+
+O CommandContexto é ideal para operações de escrita (inserção, atualização, exclusão) que fazem parte de um padrão de Command Query Responsibility Segregation (CQRS). Ele garante que as operações de escrita sejam isoladas e possam ser otimizadas para consistência e desempenho, muitas vezes com seu próprio conjunto de configurações de transação e mapeamento, o que é crucial para sistemas com alta demanda de escrita.
+
+O QueryContexto é o complemento do CommandContexto no padrão CQRS. Ele é otimizado para operações de leitura, permitindo que as consultas sejam mais
+eficientes e escaláveis, sem a sobrecarga de rastreamento de entidades ou a necessidade de gerenciar transações de escrita. Pode, inclusive, apontar para uma réplica de banco de dados ou um banco de dados otimizado para leitura, melhorando significativamente o desempenho de leitura.
+
+Boas Práticas:
+* Isolamento: Mantenha as responsabilidades de cada contexto bem definidas para evitar acoplamento e facilitar a manutenção.
+* Configuração: Configure as strings de conexão e opções de cada DbContext separadamente no arquivo de configuração da aplicação ( appsettings.json ),
+permitindo flexibilidade e fácil gerenciamento. 
+* Performance: Utilize o QueryContexto para consultas complexas ou de alto volume, e o CommandContexto para garantir a integridade das operações de
+escrita, otimizando o desempenho geral da aplicação.
+
+O método OnModelCreating em um DbContext é o local onde você pode configurar o modelo de dados que o Entity Framework Core usará para interagir com o banco de dados. É aqui que você aplica os mapeamentos de entidades, define relacionamentos, chaves, índices, restrições e outras configurações específicas do modelo. Este método é chamado uma vez quando o contexto é inicializado pela primeira vez, sendo um ponto central para a configuração do esquema do banco de dados.
+
+O Papel da Interface de Repositório no design de software, especialmente em arquiteturas limpas (Clean Architecture) ou Domain-Driven Design (DDD), a camada de domínio deve ser independente de detalhes de infraestrutura, como a persistência de dados. A interface de repositório ( Dominio.InterfaceRepositorio ) define o contrato para as operações de acesso a dados que as entidades de domínio precisam, sem especificar como essas operações são implementadas. Isso promove a separação de responsabilidades, facilita a testabilidade e permite a substituição da implementação de persistência sem afetar a lógica de negócio.
+
+Implementação do Repositório a classe de repositório ( Infraestrutura.Repositorio ) é a implementação concreta da interface de repositório definida na camada de domínio. Ela é responsável por encapsular a lógica de acesso a dados, utilizando um ORM (como Entity Framework Core) ou ADO.NET puro para interagir com o banco de dados. Esta classe pertence à camada de infraestrutura, pois lida com detalhes de persistência, isolando a lógica de negócio das particularidades do banco de dados.
+
+Princípios da Injeção de Dependências a Injeção de Dependências (DI) é um padrão de design que permite remover dependências codificadas de um objeto, tornando-o mais flexível, testável e reutilizável. Em vez de um objeto criar suas próprias dependências, elas são fornecidas a ele (injetadas) por um contêiner de DI. No .NET Core e .NET 5+, a injeção de dependências é um recurso de primeira classe, integrado ao framework, simplificando a gestão de dependências e promovendo um código mais limpo.
+
+Os controladores (Controllers) em uma aplicação web API são responsáveis por receber as requisições HTTP, processá-las, coordenar a lógica de negócio (geralmente através de serviços ou handlers) e retornar uma resposta HTTP apropriada. Eles atuam como a camada de entrada da aplicação, traduzindo as requisições web em chamadas de métodos de negócio e servindo como a interface entre o cliente e o backend.
+
+JSON Web Tokens (JWT) JSON Web Token (JWT) é um padrão aberto (RFC 7519) que define uma forma compacta e autocontida para transmitir informações de forma segura entre as partes como um objeto JSON. Essa informação pode ser verificada e confiável porque é assinada digitalmente. JWTs são frequentemente usados para autenticação e autorização em aplicações web e APIs, oferecendo um método eficiente e escalável para gerenciar sessões de usuário.
+
+Um JWT consiste em três partes, separadas por pontos ( . ):
+* Header: Contém o tipo do token (JWT) e o algoritmo de assinatura (ex: HMAC SHA256 ou RSA).
+* Payload: Contém as declarações (claims), que são informações sobre a entidade (geralmente o usuário) e metadados adicionais. Exemplos de claims incluem
+sub (assunto), exp (tempo de expiração) e name (nome do usuário).
+* Signature: É criada usando o Header codificado, o Payload codificado, um segredo e o algoritmo especificado no Header. É usada para verificar se oremetente do JWT é quem ele diz ser e para garantir que a mensagem não foi alterada no caminho, provendo integridade e autenticidade.
+
+A geração do token JWT geralmente ocorre após a validação das credenciais do usuário (login e senha). O servidor cria um token contendo as informações do usuário (claims) e o assina com um segredo. Este token é então enviado de volta ao cliente, que o utilizará em requisições subsequentes para provar sua identidade.
+
+A autenticação com JWT no ASP.NET Core envolve a configuração do middleware de autenticação para validar os tokens recebidos nas requisições. Isso geralmente é feito no arquivo Program.cs (ou Startup.cs para versões anteriores), onde as regras de validação do token são definidas.
+
+* Segredo Forte: Use um segredo forte e complexo para assinar os tokens, e mantenha-o seguro, pois a segurança do token depende dele.
+* Expiração: Defina um tempo de expiração adequado para os tokens e implemente mecanismos de refresh token se necessário, para evitar que tokens
+comprometidos sejam usados indefinidamente.
+* HTTPS: Sempre transmita tokens via HTTPS para evitar interceptação e garantir a confidencialidade dos dados.Armazenamento 
+* Seguro: Armazene os tokens no cliente de forma segura (ex: localStorage ou sessionStorage para web, SecureStorage para mobile), protegendo-os contra ataques XSS (Cross-Site Scripting).
+
+Importância do Logging e Monitoramento, Logging e monitoramento são cruciais para a saúde e a manutenção de qualquer aplicação. Eles fornecem isibilidade sobre o comportamento da aplicação em produção, ajudam a identificar e diagnosticar problemas, monitorar o desempenho e entender o uso do sistema. Um bom sistema de logging e monitoramento pode economizar horas de depuração, garantir a estabilidade da aplicação e auxiliar na tomada de decisões estratégicas.
+
+* Logging: Serilog, NLog, Log4net, ILogger (built-in do .NET Core). Essas ferramentas permitem registrar eventos, erros e informações de depuração.
+* Monitoramento: Application Insights, Prometheus, Grafana, ELK Stack (Elasticsearch, Logstash, Kibana). Essas ferramentas fornecem dashboards,
+alertas e análise de métricas para acompanhar o desempenho e a disponibilidade da aplicação.
+
+
 O EF Core é excelente em gerenciar relacionamentos entre entidades (um-para-um, um-para-muitos, muitos-para-muitos). Você define esses relacionamentos em suas classes de entidade C# usando propriedades de navegação e chaves estrangeiras.
 
 Um-para-Muitos (One-to-Many): Uma Categoria pode ter muitos Produtos , mas um Produto pertence a apenas uma Categoria .
@@ -173,6 +228,39 @@ entanto, para grandes volumes de dados, considere usar bibliotecas de extensão 
 
 O Entity Framework Core, o ORM padrão para .NET. Entendemos o papel de um ORM e seus benefícios. Aprendemos a configurar o EF Core em um projeto, criando um DbContext e registrando-o no sistema de injeção de dependência. Exploramos o fluxo de trabalho Code First e a importância das Migrações para gerenciar o esquema do banco de dados. Dominamos as operações CRUD básicas  e como o EF Core lida com relacionamentos entre entidades. Finalmente, discutimos
 dicas essenciais de performance e otimização para garantir que suas aplicações com EF Core sejam eficientes e escaláveis. Com o EF Core, você pode  interagir com bancos de dados de forma produtiva e orientada a objetos.
+
+O que é Swagger (agora parte da especificação OpenAPI) é um conjunto de ferramentas de código aberto que ajuda a projetar, construir, documentar e consumir APIs RESTful. Ele fornece uma interface interativa para explorar e testar os endpoints da API diretamente do navegador, tornando a documentação da API mais acessível, fácil de usar e sempre atualizada para desenvolvedores e consumidores da API.
+
+* Comentários XML: Utilize comentários XML ( /// ) em seus controladores e modelos para gerar documentação detalhada no Swagger UI, descrevendo
+parâmetros, retornos e exemplos.
+* Segurança: Configure o Swagger para suportar autenticação (ex: JWT Bearer Token) para que os usuários possam testar endpoints protegidos diretamente da
+interface.
+* Ambiente: Habilite o Swagger apenas em ambientes de desenvolvimento ou teste, ou proteja-o em produção com autenticação adicional, para evitar
+exposição desnecessária da API.
+* Versão: Mantenha a documentação da API versionada para refletir as mudanças e garantir que os consumidores da API estejam sempre usando a versão correta da documentação.
+
+Middleware em ASP.NET Core é um software que é montado em um pipeline de requisições para lidar com requisições e respostas. Cada componente de middleware pode escolher passar a requisição para o próximo componente no pipeline ou encurtar o pipeline. Middlewares são usados para tarefas como autenticação, autorização, logging, tratamento de erros, roteamento, etc., formando uma cadeia de processamento para cada requisição HTTP.
+
+* Ordem: A ordem dos middlewares no pipeline é crucial. O middleware de tratamento de erros deve ser o primeiro, e o de autenticação deve vir antes do de
+autorização, para garantir que as requisições sejam processadas corretamente.
+* Simplicidade: Mantenha os middlewares focados em uma única responsabilidade, seguindo o Princípio da Responsabilidade Única (SRP), o que
+facilita a manutenção e o entendimento.
+* Customização: Crie middlewares customizados para funcionalidades específicas da sua aplicação que não são cobertas por middlewares built-in, como logging personalizado ou manipulação de headers.
+
+Cross-Origin Resource Sharing (CORS) é um mecanismo que permite que recursos restritos em uma página da web sejam solicitados de outro domínio fora do domínio do qual o primeiro recurso foi servido. Ele define uma maneira para que um navegador e um servidor interajam para determinar se é seguro permitir a requisição cross-origin. É fundamental para aplicações front-end (ex: React, Angular, Vue) que consomem APIs hospedadas em domínios diferentes, garantindo a segurança e a interoperabilidade entre diferentes origens.
+
+Background Services (Serviços em Segundo Plano) no .NET Core e .NET 5+ são componentes que executam tarefas de longa duração ou periódicas sem bloquear a
+execução da aplicação principal. Eles são ideais para processamento de filas, envio de e-mails, limpeza de dados, sincronização e outras operações que não precisam de uma resposta imediata ao usuário, contribuindo para a escalabilidade e responsividade da aplicação.
+ 
+A Importância da Paginação e Filtros ao lidar com grandes volumes de dados, retornar todos os registros de uma vez pode ser ineficiente e sobrecarregar tanto o servidor quanto o cliente. Paginação e filtros são técnicas essenciais para otimizar o desempenho das consultas, reduzir o tráfego de rede e melhorar a experiência do usuário, permitindo que os dados sejam carregados sob demanda e de forma mais gerenciável, resultando em aplicações mais
+rápidas e responsivas.
+
+Mensageria é um padrão de comunicação assíncrona entre diferentes partes de um sistema, onde as mensagens são enviadas para uma fila e processadas porconsumidores em segundo plano. Isso ajuda a desacoplar componentes, melhorar a escalabilidade e a resiliência da aplicação. Hangfire é uma biblioteca de código aberto para .NET que facilita a execução de tarefas em segundo plano (background jobs) em aplicações ASP.NET Core, incluindo tarefas únicas, atrasadas, recorrentes e contínuas, com um dashboard de monitoramento.
+
+Os principais pilares para o desenvolvimento de aplicações robustas e escaláveis utilizando as tecnologias e padrões mais recentes. Ao seguir as práticas
+recomendadas para cada tópico, as equipes de desenvolvimento podem construir sistemas mais eficientes, manuteníveis e seguros. A jornada de desenvolvimento de software é contínua, e a busca por aprimoramento e adaptação às novas tecnologias é essencial para o sucesso a longo prazo. Esperamos que este material sirva como um recurso valioso e um ponto de partida sólido para a criação de soluções de software de alta qualidade.
+
+
 
 # Injeção de Dependência na prática
 
