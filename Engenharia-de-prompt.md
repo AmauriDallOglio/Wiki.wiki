@@ -8,7 +8,7 @@ Podemos imaginar a inteligência artificial como um supercomputador com vasto co
 
 Resumidamente, o Prompt Engineering é a arte e a ciência de criar mensagens claras e eficazes para computadores, explorando ao máximo o potencial de ferramentas como ChatGPT, Midjourney ou outras IAs. Grande parte dessas ferramentas opera por meio de comandos textuais, e compreender o conceito de engenharia de prompt é essencial para obter bons resultados. O engenheiro de prompt atua criando instruções que orientam a IA a responder conforme o objetivo, adicionando regras, definindo o tom da conversa e estruturando padrões.
 
-Hoje, essa habilidade se tornou tão valiosa que já existe um mercado voltado exclusivamente para ela. Muitas pessoas vendem prompts prontos, otimizados para finalidades específicas — o que demonstra o poder e o valor desse conhecimento. Engana-se quem pensa que um prompt é apenas uma pergunta simples. Ele é, na verdade, um mecanismo poderoso de comunicação e controle, que define a qualidade da interação com o modelo de inteligência artificial. E é sobre isso que vamos nos aprofundar: como começar a escrever prompts mais profissionais, otimizando ao máximo a comunicação com os modelos de IA.
+Hoje, essa habilidade se tornou tão valiosa que já existe um mercado voltado exclusivamente para ela. Muitas pessoas vendem prompts prontos, otimizados para finalidades específicas — o que demonstra o poder e o valor desse conhecimento. Engana-se quem pensa que um prompt é apenas uma pergunta simples. Ele é, na verdade, um mecanismo poderoso de comunicação e controle, que define a qualidade da interação com o modelo de inteligência artificial.
 
 # Engenheiros de Prompt
 
