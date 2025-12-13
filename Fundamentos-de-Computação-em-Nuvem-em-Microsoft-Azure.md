@@ -42,8 +42,7 @@ Não vamos nos estender mais. Comentem junto com a gente qual é a visão de voc
 
 # Conceitos de computação em nuvem
 
-<img width="1123" height="1077" alt="image" src="https://github.com/user-attachments/assets/7c8e5338-c291-4b3a-b11d-a21374c2a182" />
-
+ 
 Fundamentos de Cloud Computing. Agora vamos falar um pouco sobre conceitos de computação em nuvem. Seguindo esse conceito, eu trouxe a definição do NIST (National Institute of Standards and Technology). Esse instituto é responsável por definir diversos padrões para que qualquer pessoa ou empresa que queira prover um serviço, desenvolver ou publicar uma aplicação nova, possa utilizar essas diretrizes, mantendo-se alinhada ao que existe hoje no mercado.
 
 De forma resumida, segundo o NIST, computação em nuvem é um modelo de computação que permite o consumo sob demanda de poder computacional. Esse poder computacional pode ser composto por máquinas, bancos de dados, armazenamento, redes e assim por diante. Eu consumo esses recursos sob demanda, no momento em que eu quiser utilizá-los. Esses recursos funcionam em formato de pool, porque não tenho um recurso exclusivo só para mim; ele é compartilhado com várias outras pessoas.
@@ -61,6 +60,11 @@ Se fizermos uma analogia com um serviço tradicional, a nuvem funciona como águ
 Se você criou uma assinatura mas não rodou nada dentro dela, não pagará nada. Mas se criar uma máquina virtual, a partir do momento em que ela é provisionada, você começa a pagar. “Rodei por duas horas e deletei.” Ok, você pagará apenas por essas duas horas. Ou seja: pago exatamente pelo que consumo.
 
 Outra característica importante da nuvem é a escalabilidade. Hoje eu posso ter duas máquinas virtuais; amanhã posso precisar de quatro. E consigo escalar isso de maneira simples. Não significa que qualquer pessoa, sem conhecimento técnico, conseguirá fazer — mas significa que não há burocracia. Tendo acesso à assinatura, posso fazer deploy dessas máquinas sem abrir chamado, sem esperar aprovação e sem passar por processos demorados.
+
+### CAPEX (investimento inicial alto) x OPEX (custo operacional contínuo)
+
+<img width="560" height="325" alt="image" src="https://github.com/user-attachments/assets/2780c350-e8c7-4c33-b727-25752844c307" />
+
 
 A nuvem pública oferece escalabilidade tanto vertical (aumento de CPU, memória etc.) quanto horizontal (criar novas instâncias). Além disso, existe a transformação de custos: saímos do modelo CAPEX (investimento inicial alto) e vamos para OPEX (custo operacional contínuo).
 
@@ -84,7 +88,11 @@ Essas características formam a base da definição de computação em nuvem. Na
 
 Uma evolução em relação a como a computação em nuvem foi sendo trabalhada ao longo dos últimos anos. Para começarmos a falar sobre isso, o ponto importante está aqui: estou trazendo alguns momentos que são marcos. Isso não significa que determinada tecnologia funcionou somente naquele ano. Por exemplo, quando falo de computação centralizada, nessa época tínhamos grandes computadores com poder computacional gigantesco, e o processamento era feito em lote. Ou seja, eu despejava tudo o que precisava processar para aqueles computadores com superpotência — exemplos como os mainframes, que vieram na década de 1960. Isso significa que o mainframe morreu na década de 1960? Não, pelo contrário. O mainframe é algo tão robusto que, até hoje, é muito utilizado em instituições financeiras. Isso não significa que não exista uma corrida para modernizar esse ambiente, e eu conheço várias instituições financeiras que estão nessa corrida, tentando desacoplar algumas coisas do mainframe. Mas, lá na década de 60, era isso: um supercomputador onde tudo era processado em lote.
 
+<img width="859" height="424" alt="image" src="https://github.com/user-attachments/assets/c1197d8f-2dda-400a-a5f8-25ac100afaca" />
+
 Quando chegamos na década de 90, notem que saímos da computação centralizada e entramos em redes distribuídas. Isso significa que começamos a trabalhar no modelo client-server. Ou seja, eu tenho um servidor que vai rodar um serviço principal, um main service, e tenho um cliente que vai consumir aquele serviço. Em determinados momentos, esse cliente, sendo um client, também pode ter alguma camada de processamento nele. É como o meu ERP: eu tenho o ERP em um servidor e tenho um client rodando no meu desktop; esse client se conecta ao serviço. Então, já entramos no modelo de bancos relacionais e toda essa estrutura diversificada, algo que suporta e funciona até hoje. Como eu falei, são apenas alguns marcos.
+
+<img width="870" height="658" alt="image" src="https://github.com/user-attachments/assets/4ff606bd-ff00-4df5-96df-65fa29694bfd" />
 
 Os hypervisors, ou a famosa virtualização, mudaram muito essa história. A virtualização já existia de algumas formas antes disso, sim, mas se falarmos do modelo de consolidação de servidores como conhecemos hoje, essa virtualização começou no início dos anos 2000. Era o momento em que pegávamos aquele hardware gigante, que muitas vezes era super-rápido, mas rodava um único serviço que consumia 10%, 20% ou 30% dos recursos — e os outros 70% ou 80% ficavam parados. Com a virtualização, conseguimos encapsular pequenos sistemas operacionais completamente distintos e segmentados dentro desse mesmo hardware, de forma que consigo consumir quase sua totalidade. Assim, obtenho um aproveitamento muito melhor.
 
