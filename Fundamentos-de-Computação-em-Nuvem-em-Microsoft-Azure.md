@@ -1,5 +1,8 @@
 # Fundamentos de Computação em Nuvem em Microsoft Azure
 
+<img width="739" height="329" alt="image" src="https://github.com/user-attachments/assets/8e888115-48dc-43a5-99dc-5d94d5db12c8" />
+
+
 Para quem já trabalha com tecnologia, é possível hoje a empresa sobreviver sem ter a computação em nuvem? Eu vou colocar o meu ponto de vista, com a experiência que eu tenho já trabalhando com computação em nuvem eu acho muito difícil que a empresa de médio e grande porte esteja operando sem computação em nuvem.
 
 E isso significa que a estrutura de rede que a gente tem hoje como on-premises vai deixar de existir? Não. Se tivesse uma pergunta falando sobre se nos próximos anos as empresas deixarão de usar on-premises, eu diria que não. O datacenter sempre vai existir, algumas aplicações vão existir, alguma estrutura a gente vai continuar existindo para empresa de médio e grande porte.
@@ -96,10 +99,11 @@ Os microserviços vieram junto com o que chamamos de cloud native, ou seja, apli
 
 # TIPOS DE NUVEM
 
+<img width="894" height="482" alt="image" src="https://github.com/user-attachments/assets/80145f0f-6df9-4e03-a887-58ea468bf654" />
+
 A gente tem basicamente três possibilidades de tipos de nuvem, podem aparecer algumas derivações dentre esses tipos de nuvem, mas esses são os três principais tipos e eles valem para qualquer tipo de provedor de nuvem em público. Ou seja, não é um conceito de AWS, de Microsoft; é para todos. Todos vão funcionar dessa mesma forma.
 
 <img width="1123" height="628" alt="image" src="https://github.com/user-attachments/assets/e285767d-76fb-47b1-8f1a-9d3832177975" />
-
 
 Então, a gente começa com o primeiro modelo, que é o modelo que a gente mais vai estudar aqui, que é o formato de nuvem pública. Como eu já tinha comentado na aula onde a gente falou do termo e do conceito da NIST, a nuvem pública é aquele provedor que vai estar com ele disponível para que toda e qualquer pessoa que se encaixar dentro de requisitos mínimos possa sair lá e consumir esse tipo de recurso através de um link de internet, de uma comunicação simples e fácil, onde ele vai estar utilizando recursos que vão ser compartilhados a várias outras pessoas e corporações. Quando eu falo público, ele é público mesmo, gente, porque qualquer pessoa pode ir lá e criar os seus recursos.
 
@@ -189,7 +193,7 @@ Por fim, o SaaS, o mais simples dos modelos. A responsabilidade é mínima. A ap
 
 # Modelos de responsabilidade compartilhada
 
-<img width="1123" height="722" alt="image" src="https://github.com/user-attachments/assets/d39a70cc-0705-49d8-aff2-7024eb58263a" />
+<img width="741" height="397" alt="image" src="https://github.com/user-attachments/assets/002e23f4-3645-406f-b75d-261f30541619" />
 
 o modelo de responsabilidade compartilhada em cada um desses modelos. Como vai funcionar o seu nível de responsabilidade e o nível de responsabilidade do seu provedor? Afinal, a gente está colocando os nossos serviços para rodar dentro de uma nuvem pública e a gente vai passar a repassar um pouco da nossa responsabilidade do ambiente para o nosso provedor de nuvem. Mas até que ponto isso fica com o provedor e até que ponto eu tenho a responsabilidade minha? Esse é um assunto que, para quem está começando, pode envolver algumas dúvidas.
 
@@ -224,7 +228,7 @@ Parte de identidade, o que é importante? Você vai ver que vai aparecer identid
 Depois a gente entra na parte de accounts e identities. O que seria isso? Não é a mesma coisa. Aqui a gente está falando da infraestrutura do seu diretório, na instalação do seu AD, por exemplo. Aqui a gente está falando de gerenciamento das contas. Quem gerencia? Quem cria o usuário? Quem dá o privilégio para o usuário? Então, quando a gente está falando de identidade, notem que ela vai ser a minha responsabilidade em qualquer um dos modelos de nuvem. Porque se eu estou lá no SaaS, no Microsoft 365, como um usuário tem acesso? Por mais que eu tenha criado, adquirido um tenant de 365, eu tenho que ir lá e criar os usuários, eu tenho que configurar o MFA, eu tenho que dizer o que ele vai ter de acesso. Então sempre a identidade é minha.
 Depois a gente entra no dispositivo que vai ter acesso, seja ele um notebook, seja ele um computador normal ou um dispositivo mobile, um smartphone. A responsabilidade é minha, do meu cliente. O que a gente quer dizer aqui que é minha é que a responsabilidade é nossa de nuvem. Você é responsável pelos dispositivos que vão fazer acesso ao seu ambiente.
 
-E aqui, information and data. O que é isso aqui? As informações, os dados. O dado é completamente meu. E aqui entra um ponto muito importante. Por exemplo, se eu estou usando o Microsoft 365, de quem é a responsabilidade dos dados? Muita gente diz: "Ah, é da Microsoft, porque está lá na nuvem." Então a Microsoft tem aquela responsabilidade de manter o seu serviço íntegro, mas o dado que está lá é a minha responsabilidade.
+As informações, os dados. O dado é completamente meu. E aqui entra um ponto muito importante. Por exemplo, se eu estou usando o Microsoft 365, de quem é a responsabilidade dos dados? Muita gente diz: "Ah, é da Microsoft, porque está lá na nuvem." Então a Microsoft tem aquela responsabilidade de manter o seu serviço íntegro, mas o dado que está lá é a minha responsabilidade.
 Se o usuário for lá e deletar uma série de e-mails dele, e aí passou seis meses, ele precisa daquele e-mail, aí ele vai dizer: "Preciso de um e-mail que eu deletei aqui há seis meses atrás." A Microsoft vai entregar esse e-mail de novo? Não. Você tem que ter um backup daquela solução. "Ah, mas lá no 365 eu consigo criar algumas políticas de retenção para manter." Ok, mas a responsabilidade é sua.
 
 Você está lá no SharePoint, no OneDrive, você deletou um arquivo do OneDrive. Daqui seis meses você quer aquele arquivo de volta. De quem é a responsabilidade? A responsabilidade é sua.
@@ -253,7 +257,7 @@ O interessante é que a gente viu aqui é que, nesse modelo de responsabilidade 
 
 # Benefícios da nuvem
 
-<img width="1123" height="395" alt="image" src="https://github.com/user-attachments/assets/c99f4e10-2996-4eb3-a140-baad735a66da" />
+<img width="781" height="485" alt="image" src="https://github.com/user-attachments/assets/89874afe-e04d-4776-8ae1-674a5a32f821" />
 
 Já falamos de IaaS, PaaS e SaaS, mas agora vamos entender o que a nuvem pode trazer em termos mais técnicos de benefícios que, talvez, no ambiente local, eu não tenha. É sempre importante reforçar que, ao citar esses benefícios, não significa que todos obrigatoriamente precisam estar rodando na nuvem o tempo inteiro. Porém, são benefícios validados, que todo mundo que já utilizou concorda e enxerga de maneira clara e transparente. Em ambientes on-premises, esses benefícios são mais difíceis de observar.
 
@@ -276,9 +280,9 @@ Um breve comparativo entre o Azure e outros provedores. Sempre deixo claro que, 
 
 # Arquitetura do azure
 
-Quando a gente está falando de uma arquitetura global do Azure, isso significa que a Microsoft possui estrutura em basicamente todos os principais países do mundo. Tudo isso é interconectado, tudo isso interligado com diversos data centers. Para que ela consiga atender todas essas capacidades que são solicitadas no dia a dia, você já parou para pensar quantas máquinas virtuais devem rodar em toda a infraestrutura do Azure? Eu particularmente não tenho esse número e não conseguiria chegar nesse número, mas é algo que deve ser muito, muito, muito, muito, muito grande. Talvez a gente não consiga nem mensurar. Como a gente pode ter uma estrutura que vai comportar bilhões de máquinas virtuais rodando todo dia? A gente está falando só de VM, mas todos os outros serviços também. Imagina quantos bancos de dados não têm rodando hoje dentro de uma estrutura de um provedor de nuvem público.
+Quando a gente está falando de uma arquitetura global do Azure, isso significa que a Microsoft possui estrutura em basicamente todos os principais países do mundo. Tudo isso é interconectado, tudo isso interligado com diversos data centers. Para que ela consiga atender todas essas capacidades que são solicitadas no dia a dia, você já parou para pensar quantas máquinas virtuais devem rodar em toda a infraestrutura do Azure? Eu particularmente não tenho esse número e não conseguiria chegar nesse número, mas é algo que deve ser muito grande. Talvez a gente não consiga nem mensurar. Como a gente pode ter uma estrutura que vai comportar bilhões de máquinas virtuais rodando todo dia? A gente está falando só de VM, mas todos os outros serviços também. Imagina quantos bancos de dados não têm rodando hoje dentro de uma estrutura de um provedor de nuvem público.
 
-<img width="1123" height="547" alt="image" src="https://github.com/user-attachments/assets/16d1d6a4-e5fe-48ee-9ed5-96c52c848b0e" />
+<img width="1207" height="595" alt="image" src="https://github.com/user-attachments/assets/296e86a7-74a0-4206-984a-c73891186c9d" />
 
 Algumas características importantes fazem com que a Microsoft consiga manter esses serviços no ar e conseguir entregar cada vez mais possibilidades para a gente estar consumindo os recursos. Uma parte é o backbone global. Então hoje a gente tem mais de 170 mil milhas de cabos de fibra óptica que estão passando, seja em terrestres, cabos por dentro do oceano como os cabos submarinos, tudo isso para que estrategicamente ela consiga interligar aqueles pontos que necessitam ter comunicação. É óbvio que não vão ser todos os data centers que vão estar interconectados entre si. A gente vai ter algumas conexões estratégicas: quem vai conectar com quem, de onde você faz o gerenciamento. Então é um padrão de rede quando a gente está fazendo uma divisão de rede, só que aqui a gente está falando de uma comunicação completamente privada. Ela não é uma comunicação pública, ela não vai usar o meio de internet. Isso aqui é fibra que é única e exclusivamente utilizada pela Microsoft.
 
@@ -406,7 +410,9 @@ Então, ele coloca aqui para a gente que ela tem uma latência ultra baixa, meno
 
 Os grandes benefícios que a gente tem aqui é a gente se proteger contra uma falha que possa acontecer dentro de um data center. Por exemplo, se eu pegar o exemplo de uma máquina virtual, quando eu vou criar a máquina virtual, a gente vai fazer isso de forma prática logo mais na disciplina. Mas na hora da configuração da máquina virtual, ele vai perguntar para a gente sobre as configurações de disponibilidade, e aí ele vai escolher se eu quero posicionar na minha máquina no availability zone 1, 2, 3 ou sem. Eu vou explicar quando chegar a esse momento o que que isso vai impactar. Mas só para você saber, mesmo se eu escolher a zona 1, significa que ele vai criar a minha máquina dentro de data center que é considerado zona 1 para minha assinatura. Está lá a minha máquina.
 
-Vamos dizer que nesse mapa que eu criei a máquina dentro dessa zona 1, então a minha VM ela vai estar aqui, certo? Tá aqui a minha VM, criei dentro da zona 1. Se por algum motivo este data center aqui ele teve uma indisponibilidade, a minha VM tá replicada? Não, não tá replicada. O acesso à minha VM não vai estar funcionando. "Mas, como que eu faço para replicar isso?" A gente vai chegar no determinado momento, e não nessa disciplina, na próxima disciplina, na sequência, a gente vai aprofundar esse conceito de availability zone. Lembra que a gente está falando de fundamentação. Mas uma VM, ela não tem essa capacidade automática de fazer essa replicação. Agora, se eu tivesse aqui um storage account, o storage account ele tem capacidade de estar aqui, estar aqui e estar replicado aqui. A gente já vai falar sobre isso.
+<img width="868" height="473" alt="image" src="https://github.com/user-attachments/assets/f7b5ed22-d715-4d12-8098-7f7a38c67a91" />
+
+Vamos dizer que nesse mapa que eu criei a máquina dentro dessa zona 1, então a minha VM ela vai estar aqui, certo? Tá aqui a minha VM, criei dentro da zona 1. Se por algum motivo este data center aqui ele teve uma indisponibilidade, a minha VM tá replicada? Não, não tá replicada. O acesso à minha VM não vai estar funcionando. "Mas, como que eu faço para replicar isso?" A gente vai chegar no determinado momento, e não nessa disciplina, na próxima disciplina, na sequência, a gente vai aprofundar esse conceito de availability zone. Lembra que a gente está falando de fundamentação. Mas uma VM, ela não tem essa capacidade automática de fazer essa replicação. Agora, se eu tivesse aqui um storage account, ele tem capacidade de estar aqui, estar aqui e estar replicado aqui. A gente já vai falar sobre isso.
 
 Mas qual que é então, a grande funcionalidade da availability zone? Nos proteger contra falhas de um único data center para que, quando cair esse data center, não perco com meu serviço como um todo, ter uma alta disponibilidade. Imagine que eu tenho um serviço que eu repliquei ele para todos os data centers. Se eu perder dois data centers, eu ainda continuo aqui com uma zona de disponibilidade funcionando. O custo ele não vai ser tão elevado como se eu tivesse que replicar por uma outra região. Tô na região Brasil Sul, tem que replicar para a região South Central US, o custo é maior. Por quê? Porque eu vou ter uma segunda região copiando esses dados. Então, esses dados são multiplicados. Quanto maior forem as minhas replicações, maiores forem as minhas cópias, o meu custo ele vai acabar sendo alterado.
 
@@ -416,23 +422,40 @@ Agora que a gente fala de deployment approaches, super importante, já coloquem 
 
 Então, vamos começar aqui pelo primeiro ponto. De todos os padrões, ele vai me perguntar qual o formato de replicação você quer. Então, o primeiro formato, o formato mais básico, é o LRS, Locally Redundant Storage. Ele é o menor de todos. Qual que é a disponibilidade dele? 99,9999999999%. Ele tem ali 11 noves. Ele vai colocar mais ali uma durabilidade de 11 noves, significa que é 99,99999999999%. Então, ele não vai colocar de uma forma tão grande ali, mas ele vai ter ali uma durabilidade de 11 noves.
 
+## LRS (Armazenamento redundante local)
+
+<img width="149" height="156" alt="image" src="https://github.com/user-attachments/assets/56d8d444-f64b-46f5-b9c5-f015ed808fd7" />
+
 <img width="344" height="353" alt="image" src="https://github.com/user-attachments/assets/ed403958-8fb0-45e3-b4b1-f841952a7388" />
 
 Como que funciona um LRS? Ele tá dizendo que é local, Locally Redundant Storage. O que que é o local? Significa que ele vai estar dentro de um único data center. E aí, se a gente voltar na nossa analogia, significa que quando eu escolho um LRS, vai estar tudo armazenado dentro de um único data center. Por padrão, agora eu vou pegar até a documentação da Microsoft aqui para que eu possa mostrar para vocês o que que é um LRS. Esse link que está aqui nessa apresentação ali no final da página. E isso é um LRS, pessoal. Vou dar o máximo de visão aqui.
 
 O que que ele faz? Ele pega um data center e quando eu crio uma storage account, onde ele vai ter três cópias. Mas eu tenho que escolher criar três cópias?" Não. Se eu escolher que eu quero criar uma storage account e marcar que ele é LRS, automaticamente ele já vai ter três cópias. Essas cópias estão dentro do mesmo data center, porém em racks diferentes. Vamos dizer que eu tenho aqui o rack 1, rack 2, rack 3, rack 4. Aqui tem 20 racks dentro do data center. Ele vai criar de forma aleatória uma cópia no rack 1, uma outra no rack 4 e outra no rack 17. O que que ele me protege? Falhas dentro do data center. Se o rack 1 cair, eu tenho aí uma cópia no rack 2, eu tenho no rack 20, a minha aplicação, o meu armazenamento continua no ar. Sim, continua no ar, vai continuar funcionando. Eu pago mais por isso? Não. Aqui é o padrão. Você não precisa configurar isso. Quando você configura um storage account, você é obrigatoriamente que tem que escolher se você quer LRS, ZRS, GRS ou RA-GRS. No início é difícil, mas vocês vão demorar, não é, de coração, vocês vão lembrar pelo nome do que cada um faz, e daí vai ficar muito fácil de entender. Mas sempre que a gente cria, a gente tem que escolher uma dessas opções. E o LRS, então, são três cópias dentro de tudo mesmo data center.
 
+## ZRS (Armazenamento redundante de zona)
+
+<img width="343" height="323" alt="image" src="https://github.com/user-attachments/assets/6f115544-b24d-4e62-a379-ac0cb8e70fec" />
+
 <img width="626" height="622" alt="image" src="https://github.com/user-attachments/assets/61d2c5f4-1270-40fa-8f79-6a215844a965" />
+
 
 Então, a gente vai para a segunda opção de disponibilidade, que é o ZRS, Zone Redundant Storage, ou seja, mais redundância de zona. Notem que ele já tem uma durabilidade de 12 noves, já aumentou. O que que esse cara faz? Se a gente pegar o nosso slide diferente aqui, antes, quando a gente fazia esse tipo de configuração, no LRS ele criaria três cópias dentro do mesmo data center. Quando eu tô no ZRS, ele vai criar uma cópia no data center da zona 1, uma cópia no data center da zona 2 e uma cópia no data center da zona 3. Então, o LRS ele não me protegia contra uma falha do data center. Se cair esse meu data center, os três dados estavam ali. Quando eu escolho o ZRS, ele vai criar uma cópia em cada data center. Ou seja, se eu perder um data center, tá funcionando. Se eu perder dois data centers, tá funcionando. Eu só vou perder ele basicamente se perder todos os data centers da região.
 
 É mais caro? É mais caro, tem um custo a mais porque a gente tá aumentando o nível de replicação. Então, aqui na documentação da Microsoft, olha como fica claro. Criei um storage account e eu configurei que eu quero usar o ZRS. Eu não preciso escolher as zonas, as cópias são feitas automaticamente. Então, vai criar uma cópia no data center 1, uma cópia em outra, outra cópia em outro, em cada zona de disponibilidade. E isso aqui é muito bom, vai ficar um pouco mais caro com o LRS, mas é muito bom porque você não tem a dependência de um data center. Nas provas da Microsoft, ela adora perguntar: qual o tipo de replicação que me protege contra uma falha de um data center inteiro e que tem o menor custo? ZRS, certo. Mas a gente vai aprofundar muito mais isso depois.
+
+## GRS (Armazenamento georredundante)
+
+<img width="1017" height="455" alt="image" src="https://github.com/user-attachments/assets/244477e6-e600-4054-982e-23a818625972" />
 
 <img width="889" height="360" alt="image" src="https://github.com/user-attachments/assets/a4650e72-5aa8-4839-8bed-73567796b42d" />
 
 A gente já vai para o GRS, Geo-Redundant Storage. Sempre tem que falar "geo", falar em "geo" significa que é uma replicação para uma segunda região. Ali ele está em outra região. Então, se a gente pegar esse desenho, quando eu for criar a minha cópia, aqui eu tenho uma região. Essa região é uma região 1, e aqui eu vou ter, por exemplo, uma região 2. Então, aqui tem o meu R2. Quando eu criar aquela estrutura, o que que ele vai fazer? Ele vai fazer três cópias no data center da região primária e ele vai fazer mais três cópias no data center da região secundária. Então, se eu perder esse meu data center inteiro aqui, eu tenho o serviço rodando na região secundária. Ele é bom, mas ele tem essas particularidades. Porque notem que agora eu vou ter seis cópias. Então, eu tenho três cópias na primeira região, três cópias na segunda. No LRS e no ZRS, eu tinha uma, duas, três. Eu tinha sempre três cópias. Agora eu vou ter seis, que significa que eu tô dobrando o meu armazenamento. Então, eu vou pagar pelo dobro.
 
 Então, quando eu vou para o GRS, eu tenho uma replicação para outra região, ou seja, me protege contra uma falha de uma região inteira. Olha só, na prática, eu tenho dois LRS, ou seja, três cópias no mesmo data center na região primária e três cópias no mesmo data center em uma região secundária. "se você tiver um problema, eu posso escolher replicar, que eu quero começar a usar a região secundária?" Pode, a gente pode fazer um failover. Agora, a gente vai ver isso nas próximas disciplinas, num ponto mais avançado. Aqui a gente tá mais no momento de fundamentação. Então, se você ficar confuso com tanto de letra que eu tô trazendo aqui, fique tranquilo porque isso é padrão, isso é normal.
+
+## GZRS (Geozonenredundanter Speicher)
+
+<img width="1020" height="448" alt="image" src="https://github.com/user-attachments/assets/5721b3d6-a7ed-4611-9e31-861ed7b94da4" />
 
 <img width="888" height="500" alt="image" src="https://github.com/user-attachments/assets/b515cf1f-f82b-4cbb-b648-437ca8b08186" />
 
