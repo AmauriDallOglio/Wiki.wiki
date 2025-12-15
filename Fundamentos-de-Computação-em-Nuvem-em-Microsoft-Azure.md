@@ -567,19 +567,25 @@ Então com isso a gente diminui a margem de erro, diminui a questão de cada um 
 Então, lembrando, a gente está falando de Azure CLI, a gente está falando de PowerShell, falando de ARM e de Bicep. E ainda falei para vocês que uma das ferramentas, a ferramenta mais utilizada no mercado hoje, é o Terraform. Dentro do contexto do Azure, exclusivo para quem não for usar o Terraform, minha recomendação é que vai ajudar muito e vai trazer um padrão interessante, que você já vai conseguir colocar algumas ideias que são muito parecidas com Terraform depois, é o Bicep. A minha preferência é pelo próprio PowerShell, certo? Mas para cada um vai ter sua preferência, cada um vai usar da maneira que bem entender ou seguindo um padrão que a sua empresa definiu.
  
 
-HIERARQUIA DO AZURE: SUBSCRIPTIONS, RESOURCE GROUPS, MANAGEMENT GROUPS
+# HIERARQUIA DO AZURE: SUBSCRIPTIONS, RESOURCE GROUPS, MANAGEMENT GROUPS
 
 Em fundamentos de cloud computing, para esse novo tópico a gente continua falando sobre temas e elementos da infraestrutura do Azure, e agora a gente vai falar propriamente dito de como é a arquitetura, a hierarquia dos recursos no Azure. Quando eu quero criar uma máquina virtual, onde essa máquina virtual vai entrar? O que eu preciso para criar uma máquina virtual? Preciso de uma assinatura, de um resource group. Tem uma série de pontos que a gente precisa avaliar e que a gente vai começar a trabalhar agora.
 
 Isso é super importante que vocês entendam como essa hierarquia vai funcionar, porque principalmente para ambientes de grande porte, a gente tem que ter um bom desenho de arquitetura. 
 
+### Management groups (Grupos de gerenciamento)
+
 <img width="518" height="192" alt="image" src="https://github.com/user-attachments/assets/ac0aea0d-40f1-4e55-aea7-d8d52fa9e7b4" />
 
 A gente começa falando de management groups (Grupos de gerenciamento). Mas antes da gente falar de management groups, eu gostaria de mostrar para vocês como funciona a hierarquia básica da criação de recursos dentro do Azure. Primeiramente, a gente começa com uma estrutura de management groups. Então é o primeiro nível de tudo. O que é isso aqui? É um grupo de gerenciamento.
 
+#### Assinaturas
+
 <img width="410" height="313" alt="image" src="https://github.com/user-attachments/assets/d879ed94-151f-4caa-8d0d-a7d821abe07b" />
 
 Dentro desse grupo de gerenciamento, a gente vai ter assinaturas. Quantas assinaturas eu posso ter dentro de um grupo de gerenciamento? Quantas você decidir. Vamos dizer que a gente tem duas assinaturas. Dentro das assinaturas, a gente vai ter os nossos grupos, então eu posso ter vários resource groups dentro de cada assinatura. Ok? E todo recurso criado precisa estar dentro de um resource group.
+
+### Máquina virtual
 
 <img width="515" height="190" alt="image" src="https://github.com/user-attachments/assets/aed12ab3-6f71-4ee3-b630-950b6ada1998" />
 
@@ -656,6 +662,8 @@ Então a assinatura pode servir para isolar o ambiente. Se eu quero ter uma só 
 E aí, depois, baixando mais o nível ainda dentro da nossa hierarquia, voltando aqui no desenho, a gente tem essa camada aqui que é a camada de resource group. O que é um resource group? Ele é basicamente um container lógico. Por que é lógico? Porque ele não é físico. Então ele é uma unidade lógica, que ele não existe fisicamente. Ele é como se fosse uma caixa organizadora.
 
 Então, toda vez que eu for criar um recurso, ele vai me pedir uma assinatura. Quando eu seleciono a assinatura, ele vai olhar para a assinatura, ver os resource groups que tem e perguntar qual eu quero usar: um dos listados ou criar um novo. Então o resource group não cria um bloqueio. Ok? Ele é lógico. Então ele serve para organizar.
+
+### Resource groups (grupos de recursos)
 
 <img width="517" height="214" alt="image" src="https://github.com/user-attachments/assets/9942478a-cbce-4e6f-8157-f3f4bebf6a11" />
 
