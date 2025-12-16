@@ -683,50 +683,214 @@ Mas voltando aqui na nossa documentação, para a gente fazer um apanhado final,
  
 # PRINCIPAIS SERVIÇOS DO AZURE - VIRTUAL MACHINE
 
-Em fundamentos de cloud computing, para esse novo tópico que eu vou trazer agora para vocês, os principais serviços do Azure. O Azure hoje tem uma infinidade de recursos, uma infinidade de serviços, centenas, talvez até milhares de serviços disponíveis que são consumidos todos os dias. Mas eu enumerei aqueles que são os principais.
-Ao longo dos meus quase 10 anos trabalhando aí com o Azure, bastante experiência tanto na parte prática como formador de alunos dentro do Microsoft Azure, eu posso dizer que se você dominar esses serviços iniciais que a gente vai trazer aqui, é a primeira base para você começar a construir uma carreira sólida e um conhecimento sólido dentro do Microsoft Azure.
-Se você conseguir ter uma facilidade em trabalhar com esses serviços que a gente vai ver aqui, é óbvio que outros também são importantes, mas eu coloco esses como a base, o pilar, o alicerce da sua construção. Você conseguir trabalhar com eles de forma conjunta, todos juntos unificados dentro de um projeto, onde eu vou ter os serviços se comunicando, se conectando, não de forma isolada, mas todo mundo agrupado, é o primeiro passo para você começar realmente a desenvolver uma capacidade técnica maior e ampliar os seus conhecimentos.
-Então, ao longo dessa parte aqui da nossa pós-graduação, eu vou estar trazendo esses principais serviços. A gente vai explorar cada um deles, primeiramente na teoria. Quando a gente chegar na parte prática, a gente vai fazer um projeto onde a gente vai conectar cada um desses elementos.
-Para a gente começar a falar aqui dos nossos principais serviços, a gente vai começar pela máquina virtual, a virtual machine. O que é a máquina virtual dentro do Azure? Então, uma máquina virtual, eu acredito que a grande maioria de vocês já tenha conhecimento sobre uma máquina virtual. É uma emulação de um computador físico com um sistema operacional rodando.
+<img width="513" height="209" alt="image" src="https://github.com/user-attachments/assets/0faa8d10-05bd-4d78-9695-627e8061f5ef" />
+
+Em fundamentos de cloud computing, o Azure hoje tem uma infinidade de recursos, uma infinidade de serviços, centenas, talvez até milhares de serviços disponíveis que são consumidos todos os dias. O que é a máquina virtual dentro do Azure? Então, uma máquina virtual, eu acredito que a grande maioria de vocês já tenha conhecimento sobre uma máquina virtual. É uma emulação de um computador físico com um sistema operacional rodando.
+
+<img width="736" height="288" alt="image" src="https://github.com/user-attachments/assets/df8472b8-c67f-42c7-be94-009a92f9e4e4" />
+
 Como eu passei para vocês toda aquela timeline em cima das modernizações computacionais, a gente tinha lá que por volta dos anos 2000 a gente teve um avanço muito forte da virtualização, que é a capacidade da gente criar, dentro de um hardware existente com o sistema operacional, basicamente uma nova máquina. Essa máquina vai ser como se fosse um grande arquivo, e ali dentro a gente tem um sistema operacional trabalhando de forma 100% isolada.
+
 Isso nos fez com que pudéssemos utilizar o nosso hardware de uma forma mais assertiva e aproveitar melhor aquele hardware. Porque, às vezes, eu tenho um hardware gigante com uma aplicação que muitas vezes só consumia 20%, 30% apenas do meu hardware. Eu consegui, colocando novas máquinas e assim dividindo aquele hardware um pouco mais robusto que eu tinha, ter um melhor aproveitamento.
+
+### Hyper-V (Plataforma de virtualização nativa da Microsoft)
+
 Dentro do Microsoft Azure, isso funciona da mesma forma. A Microsoft vai ter um servidor de Hyper-V, um cluster de Hyper-V gigantesco. E quando a gente pede para criar uma máquina virtual, ela vai em algum lugar dentro do seu cluster Hyper-V, dentro de um storage físico que ela tenha, e vai provisionar aquele VHD. É exatamente isso, vai provisionar um VHD de uma máquina virtual.
+
+### VHD - Virtual Hard Disk (Disco Rígido Virtual)
+
 A gente sabe que é um VHD porque a gente pode baixar esse VHD em determinado momento, caso eu tenha uma necessidade. Mas ela provisionando aquele VHD lá dentro de um Hyper-V da Microsoft, a gente vai ter a nossa máquina virtual rodando. É uma máquina virtual com as mesmas características. Então eu tenho memória, eu tenho CPU, eu tenho disco, eu tenho placa de rede dessa máquina virtual.
+
 Quando a gente vai criar uma máquina, ela tem alguns passos um pouquinho diferentes do que a gente está acostumado dentro de um virtualizador. Como se eu tivesse criando uma máquina dentro do Hyper-V aqui no meu computador. Lá, a gente já tem alguns modelos pré-selecionados. A gente chama isso de séries ou famílias de máquinas virtuais.
+
 O que seriam essas famílias dentro de um contexto da virtualização? Essas famílias são como se fosse um conjunto de máquinas que vão atender um determinado tipo de demanda. A gente tem a família A, a gente tem a família B, a gente tem família D, a gente tem família M, a gente tem família F, família H, família N. Cada tipo de família vai ter uma necessidade exclusiva que ela atende.
+
+* Série A e B (Propósito Geral/Econômica): VMs de nível de entrada, ideais para ambientes de desenvolvimento, teste e cargas de trabalho que não exigem desempenho constante, mas podem "explodir" (burst) quando necessário (Série B).
+* Série D (Propósito Geral Balanceado): Oferecem um equilíbrio saudável de CPU e memória, adequadas para a maioria das aplicações, bancos de dados de pequeno a médio porte e servidores web com tráfego moderado.
+* Série E e M (Otimizadas para Memória): Projetadas para cargas de trabalho que consomem muita memória, como bancos de dados relacionais grandes (SQL Server, Oracle), data warehouses e análises na memória.
+* Série F (Otimizadas para Computação): Focam em uma alta proporção de CPU para memória, ideais para servidores web com tráfego intenso, processamento em lote e servidores de aplicativos.
+* Série L (Otimizadas para Armazenamento): Oferecem alto rendimento de disco e I/O, adequadas para Big Data, bancos de dados NoSQL e grandes bancos de dados transacionais.
+* Série N (GPU Acelerada): Incluem GPUs para tarefas especializadas, como renderização gráfica pesada, edição de vídeo, treinamento de modelos de aprendizado de máquina e inferência.
+* Série H (Computação de Alto Desempenho - HPC): As VMs mais rápidas e potentes, com interfaces de rede de alto rendimento opcionais (RDMA) para cargas de trabalho de computação de alto desempenho. 
+
 Vou dar um exemplo. As máquinas mais utilizadas no dia a dia são máquinas da família B. Por quê? Porque elas são máquinas para uso geral. Ou seja, essas máquinas geralmente têm um preço mais acessível e elas não têm nenhum ponto muito forte nem uma característica muito forte. Elas são máquinas que geralmente balanceiam a capacidade de memória com a capacidade de CPU. Então a gente diz que são máquinas para o uso geral. Ou seja, aquela aplicação que você tem que não tem nenhum consumo excessivo de memória nem um consumo excessivo de CPU, geralmente você vai colocar na família B. É uma máquina que tem um custo particularmente mais acessível.
+
 Agora, você pode ter dentro do seu ambiente uma particularidade. Por exemplo: "Ah, eu preciso de máquinas que têm uma memória muito grande. O ponto forte daquela máquina seja a memória." Por quê? Um exemplo: eu tenho a minha aplicação de BI, e o BI trabalha muito com os dados em memória. Vamos supor que dentro dessa minha aplicação de BI, ela tem um consumo de CPU pequeno, mas um consumo de memória muito grande.
+
 Geralmente, lá nas famílias menores, as famílias que são de uso geral, B e D também são máquinas de família de uso geral, elas vão casando mais ou menos a quantidade de CPU com memória. Um exemplo: eu tenho uma máquina da família B, uma máquina B2s, ela tem dois vCPUs e quatro gigas de memória RAM. Então eu posso ter uma máquina da família D que tem quatro vCPUs e 16 GB de memória RAM, ou eu posso ter uma máquina com oito vCPUs e 32 GB de memória. Notem que eles vão casando: eu aumento um pouco o CPU, aumenta um pouco a memória.
+
 Uma pergunta que muitos já podem fazer: "Rafael, eu consigo criar uma máquina e escolher exatamente o hardware que eu quero? Dois vCPUs e 32 GB de memória RAM?" Não. Você tem que usar o hardware que está pré-definido em cima das famílias. Por isso que as famílias são importantes.
 E aí, nesse caso, se eu tiver necessidade de trabalhar com 1 TB de memória RAM, se eu for usar uma família D, por exemplo, eu nem sei se vai ter máquina que vai chegar a 1 TB, provavelmente não. Mas eu teria que cada vez mais ir elevando o número de vCPUs junto com a memória.
+
 Agora, não, eu quero ter, por exemplo, sei lá, oito cores de CPU apenas, mas eu quero elevar lá em cima na minha capacidade de memória RAM. Eu quero ter 100 GB de memória RAM. Aí eu vou para as famílias que tratam especificamente com foco em memória RAM. Por exemplo, a família M é uma família que trata muito de memória RAM. Ou seja, ela não eleva tanto o CPU. Ela tem modelos de máquina que têm um baixo uso de CPU, ou seja, quantidade pequena de CPU, mas uma grande quantidade de memória. Família E também está ali como geral, ela trabalha bastante com a memória. Então eu posso trabalhar nesse sentido.
+
 Agora eu posso ter uma necessidade ao contrário: uso pouco a memória RAM e uso muito CPU. Eu preciso de muito processamento. Eu tenho, por exemplo, a família F. Algumas máquinas da família F elevam o número de vCPUs e têm uma quantidade de memória RAM menor. Então, dependendo da necessidade que você tem, você vai olhar para a família.
+
 A gente tem a família H, por exemplo, que é para armazenamento. Porque as máquinas também já vêm com um armazenamento pré-configurado. Claro que a gente pode adicionar novos discos. Discos têm essa flexibilidade. Mas muitas vezes a família vai comportar uma capacidade de disco em termos de IOPS, input/output de dados. Ou seja, tem uma aplicação que escreve muito, lê muito o disco. Então eu preciso de um disco que tem uma quantidade de IOPS muito grande. Então eu posso, talvez na família L, olhar um armazenamento que seja ultra, que seja ultra potente em relação à nossa taxa de IOPS.
+
 Então tudo depende da capacidade que você quer. Você pode escolher aquilo que você quer trabalhar, mas lembrando que você tem predefinições. Você não precisa decorar. As famílias são inúmeras famílias que você tem. É óbvio que no dia a dia você vai trabalhando, vai fazendo com que você acabe decorando aquelas famílias principais, que são aquelas que você mais utiliza. Então isso é bem padrão.
+
 Uma dúvida: "Eu configurei uma máquina virtual dentro de uma família, mas ao decorrer dos dias eu fui testando e eu vi que aquela família não é o ideal para mim. Eu precisava mudar o tamanho da máquina. Eu posso?" Pode. A gente chama isso de resize. Ou seja, você trocar o tamanho da máquina virtual vai causar indisponibilidade. Você tem que desligar a máquina para trocar o tamanho, mas é possível fazer sim, parando a máquina virtual de maneira até bastante rápida. Então a gente sempre vai ter essa característica dos recursos.
+
 A gente tem família também de GPU, família N geralmente. O que é GPU? É geralmente quando você precisa ter um processamento gráfico. E aí você tem basicamente como se fosse um processador exclusivo para que você possa trabalhar com esse processamento gráfico.
+
 Exemplo: se a gente precisa disso no hardware físico, muito provavelmente a gente vai comprar uma placa de vídeo que tenha esse suporte de GPU. Porque eu quero processar graficamente alguma coisa, mas eu não quero usar o meu processamento padrão da máquina. Então eu quero usar o processamento de GPU, que vai ser muito mais rápido e muito mais assertivo, otimizado para aquele tipo de processamento. Então, se eu tenho uma aplicação que precisa de uma placa de vídeo com performance, eu posso simular isso através de uma máquina virtual dentro do Azure também.
+
 Agora, um ponto importante é aqui nesse desenho que eu trouxe. Quando a gente cria uma máquina virtual, essa máquina virtual vai ser criada em divisões. O que eu quero dizer com isso? Que ela não é uma máquina inteira. Ou seja, ela vai ter o recurso chamado máquina virtual, certo? Ela vai ter a placa de rede separada e ela vai ter o disco da máquina separada. Se eu colocar um IP público para essa máquina, ela vai ter o recurso chamado IP público. Então notem que ela vai ser toda quebrada.
+
+### Rede
+
+<img width="736" height="284" alt="image" src="https://github.com/user-attachments/assets/67889a93-8734-4970-a682-9d43faf2f2f0" />
+
 No desenho que eu coloquei aqui, ela tem o virtual machine, tem o disco da máquina que pode ser do sistema operacional ou discos de dados, tem a NIC, que é o Network Interface Card, que é a placa de rede da máquina, tem outros recursos ali que é um NSG, que também tem um load balancer, que são recursos que a gente pode estar trabalhando dependendo da necessidade. Mas o que eu quero que vocês entendam é que quando a gente faz deploy de uma máquina, ela vai quebrar esses recursos. E eu tenho que ter um cuidado, porque quando eu for deletar uma máquina virtual, eu tenho que cuidar para deletar os recursos para não manter recursos que têm uma cobrança sem ter a necessidade.
-Ok, máquinas virtuais, por padrão, quando eu faço o deploy de uma máquina virtual, ela já tem uma alta disponibilidade. Ela tem basicamente um SLA. O que ela não tem? Uma alta disponibilidade de uma única máquina, mas ela vai ter um SLA dependendo muito do disco que você configura da máquina. Se você configura um disco standard, ela tem um modelo de disponibilidade. Se você configura um disco premium, ela vai ter outro modelo de disponibilidade. Quanto maior a performance do seu disco, quanto mais nobre for o disco, maior a disponibilidade.
-A gente vai ver isso quando a gente for trabalhar na criação de máquinas virtuais. E aí eu tenho a opção de balancear um pouco também essa máquina para que eu tenha uma alta disponibilidade. E eu posso trabalhar com availability zone e também com availability set.
+
+Máquinas virtuais, por padrão, quando eu faço o deploy de uma máquina virtual, ela já tem uma alta disponibilidade. Ela tem basicamente um SLA. O que ela não tem? Uma alta disponibilidade de uma única máquina, mas ela vai ter um SLA dependendo muito do disco que você configura da máquina. Se você configura um disco standard, ela tem um modelo de disponibilidade. Se você configura um disco premium, ela vai ter outro modelo de disponibilidade. Quanto maior a performance do seu disco, quanto mais nobre for o disco, maior a disponibilidade.
+
+## Alta Disponibilidade
+
+### Availability zone (Zona de disponibilidade)
+
+E aí eu tenho a opção de balancear um pouco também essa máquina para que eu tenha uma alta disponibilidade. E eu posso trabalhar com availability zone e também com availability set.
+
 Quando a gente falar de availability zone, isso vai ser conteúdo mais aprofundado em outras disciplinas. Mas apenas para vocês entenderem inicialmente, availability zone: eu posso criar máquinas da mesma aplicação em zonas diferentes, ou seja, em datacenters diferentes. Então, se eu tenho uma aplicação que é o front-end do meu e-commerce, eu não posso depender só de uma máquina, correto?
+
 Vamos dizer que eu quero trabalhar com o mínimo de disponibilidade. Então eu faço o deploy de duas máquinas virtuais para o meu e-commerce. Como eu garanto a maior disponibilidade dessas máquinas? Eu crio a máquina 1 na zona 1 e a máquina 2 na zona 2 ou na zona 3. Então eu divido essas máquinas em zonas diferentes.
+
 Lembra que eu pedi para vocês inicialmente fazerem uma analogia de zona igual a datacenter? Então, se eu criar cada máquina numa zona de disponibilidade diferente, isso significa que cada máquina está em um datacenter diferente, fazendo com que se um datacenter inteiro ficar fora, eu tenho outra máquina em outro datacenter. Com isso eu consigo chegar a 99,99% de disponibilidade, que é a maior disponibilidade que a gente consegue chegar para a máquina virtual.
+
 Só um ponto importante que isso confunde muita gente, até quem já trabalha com Azure: isso não é cópia, isso não é réplica. São duas máquinas completamente distintas que eu estou dividindo. Eu estou dizendo que eu tenho duas máquinas. Não é uma cópia, não é uma replicação. Replicação a gente tem outros modelos. Mas aqui a gente está falando de disponibilidade. Então boto a máquina 1 numa zona, a máquina 2 na outra zona. Elas são completamente independentes, apesar de responderem pela mesma aplicação.
+
+### Availability set (Conjunto de disponibilidade)
+
 Eu tenho também a availability set, que é a possibilidade de eu distribuir dentro do mesmo datacenter físico esse mesmo modelo. Tenho duas máquinas respondendo pela mesma aplicação. Então eu posso configurar uma availability set, as máquinas vão ficar no mesmo datacenter para garantir que elas não vão ficar no mesmo rack físico.
+
 Mas imagina se eu tenho cinco máquinas e eu não configurei nada de alta disponibilidade. Simplesmente peguei cinco máquinas de front-end da minha aplicação e joguei de forma aleatória, só fui criando. O Azure pode acontecer dele botar as máquinas no mesmo rack físico, no mesmo rack, no mesmo datacenter. Imagina se eu perco aquele único rack dentro do datacenter? Perdi minha aplicação como um todo.
+
 Então availability set vai dividir as máquinas fisicamente dentro do mesmo datacenter. Ok, então availability zone divide as máquinas conforme forem criadas em zonas diferentes, datacenters diferentes. Availability set divide as máquinas dentro do mesmo datacenter. É uma proteção menor.
+
+### VMSS - Virtual Machine Scale Set (Conjunto de dimensionamento de máquinas virtuais)
+
 E eu tenho também o VMSS, Virtual Machine Scale Set, que é uma das formas de eu fazer um autoscale, uma autoescala. Lembra que eu falei lá da funcionalidade de Black Friday? Então eu posso configurar um modelo de imagem e startar, por exemplo, duas máquinas para a minha aplicação. Chega no dia da Black Friday, talvez eu tenha um consumo muito grande que eu não sei quanto vai ser esse consumo. Então eu posso deixar aqui automaticamente: quando essas máquinas, o conjunto de máquinas bater, por exemplo, 90% de consumo de vCPU, ele faz o deploy de mais duas máquinas. E assim eu elevo a quantidade. Então eu estou escalando horizontalmente, eu estou criando cópias dessa máquina.
+
 E para retornar ao normal também, quando eu baixar, por exemplo, eu que defino esses parâmetros. Baixou de 30% de consumo, vai lá e diminui uma ou diminui duas máquinas. Então o Virtual Machine Scale Set vai fazer com que a gente consiga trabalhar dessa forma.
-E a gente tem ali alguns outros modelos de custo. O modelo padrão de uma máquina é o modelo pay-as-you-go. Ou seja, coloquei uma máquina para rodar, deixei ela rodando por dois dias, deletei a máquina, pago somente pelos dois dias. Depois eu vou explicar para vocês na parte prática como funciona se eu desligar a máquina, se tem alguma redução de custos.
+
+## Modelos de custo. 
+
+### Pay-as-you-go (Pagamento conforme o uso)
+
+O modelo padrão de uma máquina é o modelo pay-as-you-go. Ou seja, coloquei uma máquina para rodar, deixei ela rodando por dois dias, deletei a máquina, pago somente pelos dois dias. Depois eu vou explicar para vocês na parte prática como funciona se eu desligar a máquina, se tem alguma redução de custos.
+
+### Reserved Instances (Instância reservada)
+
 Tem a instância reservada, que eu posso falar para a Microsoft: "Olha, eu estou fazendo o deploy dessa máquina e essa máquina eu quero usar por um ano ou por três anos." E aí o que a Microsoft vai fazer? A Microsoft vai falar: "Olha, beleza, se você vai se comprometer a usar por um ano ou por três anos, eu vou dar um desconto para você." E aí ela vai reduzir esse custo. Mas é um comprometimento que eu estou fazendo com a Microsoft.
+
+### Spot 
+
 E a gente também tem o modelo de máquina Spot. O que seria o Spot? Todo datacenter tem uma reserva de recursos. Imaginem que quando a gente está trabalhando, por exemplo, na região do Brasil, a Microsoft não vai pegar todos os recursos e deixá-los disponíveis para novas criações, porque ela precisa ter uma reserva de segurança. "Olha, novos clientes precisarem criar, eu tenho que ter aquele controle. Olha, 20% da minha carga está parada aqui para novos clientes." Então eu não posso sair e distribuir tudo.
+
 Para ela usar de uma forma mais assertiva aquela reserva que ela deixa, ela cria modelos de máquinas Spot com até 90% de desconto. Ou seja, ela diz assim: "Olha, eu tenho uma reserva de recurso aqui que está sobrando, mas eu não posso deixar fixa com você. Eu posso deixar que você consuma ela, eu te dou um valor barato, mas se eu precisar dela, eu vou pedir de volta."
+
 Então você pode criar uma máquina como Spot, pagar 50% do valor, 60%. Tudo depende. É como se fosse um leilão. Você vai lá e coloca qual o valor você pagaria por aquela máquina, e vai liberar ou não. O que acontece? É muito bom quando ela está rodando com desconto. Imagina 90% de desconto. Só que se a Microsoft chegar no momento que ela bateu o threshold dela e falar: "Preciso capturar esses recursos de volta porque tem muita gente criando recurso", ela vai lá, vai desligar essa máquina virtual, ela vai capturar esse recurso. "Assim, Rafael, sem avisar, sem nada?" Sim.
+
 Então o modelo de máquina Spot é muito bom, funciona bem, mas eu diria que você tem que ter lá uma aplicação que está escalando o tempo inteiro. Você coloca as máquinas padrões e pode usar alguns pequenos modelos de Spot para ir reduzindo a carga. Mas você não pode deixar sua aplicação toda rodando em Spot, porque isso pode dar problema.
-Ok, então aqui a gente viu os principais recursos da máquina virtual, como uma máquina virtual trabalha, quais são as características. E logo logo a gente vai estar trabalhando com a máquina virtual de forma prática para que a gente possa aprofundar ainda mais esse conhecimento.
-Certo, pessoal, espero que vocês tenham gostado.
+
+
+# PRINCIPAIS SERVIÇOS DO AZURE - VIRTUAL NETWORK
+
+<img width="518" height="209" alt="image" src="https://github.com/user-attachments/assets/b0432237-0bbe-4de3-a0b5-d6d7802074ff" />
+
+Em fundamentos de cloud computing, o que é o virtual network? É basicamente a estrutura de rede que vai suportar a nossa máquina virtual. Gosto de fazer uma analogia muito parecida com o que a gente trabalha dentro do Hyper-V, dentro do VMware, dentro de qualquer virtualizador que você tenha. A gente sempre vai ter uma camada de rede virtual, embora os nomes possam se diferenciar. Mas a gente sempre tem. Geralmente, quando a gente está nos virtualizadores, a gente tem o switch virtual. Então, se eu estou lá no Hyper-V, eu digo que eu quero criar um novo switch virtual, eu vou apontar para a placa de rede que vai suportar, a placa física que vai suportar, e a partir dali eu vou ter uma conectividade.
+
+Aqui é um pouco diferente. Quando eu digo que eu quero fazer a utilização de uma rede virtual, eu estou delimitando a parte de networking, a parte de endereçamento principalmente. Ou seja, para que uma máquina tenha conectividade, ela tem que estar conectada a um virtual network. Esse virtual network deve ter um endereço, e essa camada de endereço é aquilo que a gente precisa definir.
+
+Muita gente que está começando no Azure me pergunta: "Para que eu possa ser um administrador, um arquiteto, eu tenho que entender de rede?" E a resposta é sim. Você precisa entender pelo menos o básico. Se você quer ser um arquiteto legal, bom arquiteto, para administração nem se fala. Administração não é uma opção. Administração, você obrigatoriamente tem que ter conhecimento de rede. Mas ele não é um conhecimento assim ultra mega aprofundado. A não ser que você queira se especializar na parte de networking.
+
+A gente tem muito conteúdo de networking, muito recurso de network que tem. Rede tem load balancer, tem VPN, ExpressRoute. Tem uma série de itens ali que podem trabalhar. Mas o que geralmente o pessoal tem um pouco de medo é justamente da divisão das redes.
+
+Então, quando a gente vai criar uma estrutura de rede, geralmente a gente trabalha nesse formato. Eu vou ter uma VNet, que é o virtual network, que seria a camada completa. Se eu fosse fazer uma analogia no ambiente de rede, essa seria quando eu compro lá um switch principal, um switch core, e eu quero começar a pensar na subdivisão das minhas redes, um firewall, ou seja lá o que for. Eu começo a pensar no endereçamento e quantas redes eu vou colocar ali dentro. Então estou lá, configurei meu switch core, defini que eu vou trabalhar com o endereçamento, e a partir daí eu começo a fazer as subdivisões que são as subnets.
+
+"Subnet, fazendo uma analogia, é igual a uma VLAN?" Não necessariamente. Ela não é igual a uma VLAN. Ela pode ter uma particularidade, mas geralmente VLANs são criadas para ter um isolamento. Quando eu crio um virtual network, tudo que está dentro desse virtual network, por padrão, tem comunicação.
+Então vocês estão vendo aqui que eu tenho uma subnet de front-end com IP 10.0.1.0/24, e aqui uma subnet de back-end com IP 10.0.2.0/24. Essas duas subnets, por padrão, elas se conversam. Ou seja, tudo que está dentro do virtual network, que a gente chama de VNet, tudo que está dentro da VNet vai se comunicar, vai se conversar automaticamente.
+
+Mas é possível fazer algum bloqueio para que a VNet do front-end não converse com a do back-end? Posso. Posso criar regras aqui, mais camadas de bloqueio. A gente tem esse cara que está aqui, que é o NSG. Ele é o Network Security Group. Eu gosto de dizer que ele é um mini firewall. Por quê? Ele faz uma filtragem de pacotes. Ele não tem todas as features, todas as funcionalidades de um firewall padrão, mas ele consegue fazer um trabalho de filtragem. Ele valida quem é a origem, qual é o destino, qual é a porta de destino, e ele vai dizer para você se está liberado ou não. Vai dar um allow ou um deny.
+
+Então, dentro dessa estrutura, todo mundo poderia se comunicar por padrão. Eu posso ter, para segmentar a minha rede, várias subnets. Por exemplo, uma VNet de produção e uma VNet de desenvolvimento. As VNets se comunicam por padrão? Não. Então, se você tiver uma outra VNet igualzinha a essa aqui do lado, por padrão, quem está numa VNet não comunica com a outra.
+
+Mas o que o pessoal geralmente tem um pouquinho de medo? O medo geralmente vem do desenho das redes. Como eu sei o que é 10.0.0.0/16? Quando é 10.0.1.0/24? Quando a gente chegar lá na parte prática, eu vou deixar uns minutos de uma aula onde eu vou mostrar para vocês como vocês calculam essas máscaras de rede. Isso já tem na internet, pronto, calculadora de máscara de rede. Mas para calcular, você tem que entender o que faz cada um. O que um /16 faz? O que um /24 faz?
+
+Então, quando a gente chegar lá na parte prática, eu vou pegar uma aula exclusiva de alguns poucos minutos para que eu possa mostrar para vocês como é a origem, de forma binária, desses endereçamentos, para que você possa entender de uma vez por todas e facilitar um pouco mais a sua afinidade com a parte de networking, que muita gente tem um pouco de medo.
+
+A parte de rede é sempre uma parte crucial porque a gente depende muito de conectividade. A gente não vai gerenciar a conectividade no nível do hardware, como eu falei para vocês. Eu não vou escolher diretamente com um switch físico, não. A gente vai criar a parte da virtual network. Como o nome já diz, vai ser uma VNet virtual. E aí, quando eu for criar os meus recursos, eu vou acoplando eles diretamente nesse virtual network.
+
+Ou seja, quando eu vou criar uma máquina, toda máquina virtual precisa ter uma conectividade de rede. Ela tem que ter placa de rede, e essa placa tem que estar ligada no virtual network. Então, se eu não tenho um virtual network na hora que eu fui criar minha máquina e só fui clicando next, next, next, finish, apenas avançando nas opções, o que ele vai fazer? Vai criar uma VNet para mim com um padrão, com um endereçamento padrão.
+
+<img width="767" height="335" alt="image" src="https://github.com/user-attachments/assets/38986534-afdb-4588-92d0-8cb6993935c4" />
+
+Então tem vários pontos aqui que são super importantes. Alguns recursos que a gente vai falar: subnet, como eu falei, que é a camada menor dentro de uma VNet. A gente tem aqui nesse exemplo do desenho duas subdivisões. 
+
+### NSG - Network Security Group (Grupo de segurança de rede)
+
+O NSG, que é o Network Security Group, que a gente começou a citar, nosso mini firewall, e ele vai fazer esse bloqueio. Esse bloqueio pode ser tanto interno quanto externo.
+
+Por exemplo, criei uma máquina virtual. Para eu acessar essa máquina virtual, eu preciso ter uma conectividade. Se eu não tenho uma VPN, por exemplo, eu tenho que ter um IP público nessa máquina virtual. Para ambientes produtivos, a gente não recomenda que as VMs tenham IP público. Você tem que acessar por dentro do seu ambiente com um Azure Bastion ou então com uma VPN. Mas para laboratório, como o recurso de VPN e o Azure Bastion são um pouco caros, a gente geralmente coloca o IP público nas máquinas.
+
+Para controlar um pouco esse acesso, essa exposição, que não é legal botar um IP público de uma máquina para a rua, porque vai sofrer muito ataque, a gente pode botar o NSG que vai fazer a função de filtragem de pacotes. Então eu libero as portas de comunicação, tanto inbound, quando algum recurso da internet está tentando acessar minha máquina, quanto outbound, quando a minha máquina está tentando sair para acessar algum recurso na internet. Então esses são pontos importantes.
+
+### UDR - User-defined routes (Rotas definidas pelo usuário)
+
+O UDR, o que é o UDR? É user-defined routes. Isso são as rotas definidas pelo usuário. Quando a gente está trabalhando com as redes ligadas ao Azure, nativas do Azure, a gente tem uma comodidade muito interessante. Porque quando a gente cria uma VM, a gente cria uma VNet, faz um peering, conecta várias VNets umas com as outras, o Azure vai montando esse roteamento automaticamente para nós. E isso facilita demais.
+
+Então eu posso estar trabalhando com redes diferentes. Tem uma rede 192.168, uma rede de 10.0, conecta as duas. São IPs completamente diferentes. Mas se eu criar um peering, o roteamento já vai nascer para mim pronto, e todo mundo já vai se enxergar.
+
+### Peering (Espiando)
+
+Para que eu tenha uma comunicação entre VNets, eu tenho que ter o que a gente chama de peering. O que é o peering? Falando bem no módulo lúdico, como se eu plugasse um cabo de rede de uma VNet com a outra. Então, se eu tenho duas VNets, cada uma com a sua estrutura, quando eu crio um peering, eu estou interligando essas VNets. E aí, como se fosse tudo uma grande rede, certo? Todo mundo passa a se comunicar.
+
+Mas existem momentos que a gente está criando uma estrutura um pouco diferente, um pouco mais robusta, que a gente vai precisar trabalhar com rotas. E aí eu tenho que criar rotas na mão. Para que eu crie uma rota definida por mim, eu tenho que usar um UDR.
+
+Qual seria um exemplo disso? Se eu for criar um ambiente híbrido, que eu tenho no meu cenário on-premises, se eu tenho um cenário na rede lá do Azure, dentro do Azure eu tenho algumas VNets, mas eu quero que elas se comuniquem com o meu ambiente on-premises que tem um firewall, e eu tenho uma VPN interconectada, por exemplo, aí eu tenho que criar algumas tabelas de roteamento para que isso flua em ambos os sentidos. E aquela rede do Azure com a rede local conectada se tornem uma grande rede, e todo mundo possa se comunicar. Quando eu digo que todo mundo, não necessariamente tem que ser todo mundo. Todo mundo que está envolvido, que tem essa dependência. Nem sempre eu vou querer que todos os serviços se conectem. Daqui a pouco eu vou querer isolar alguns pontos.
+
+### DNS - Domain Name System (Sistema de Nomes de Domínio)
+
+A parte de DNS também é muito importante. Então, no Azure, eu tenho serviços de DNS, tanto do DNS privado, semelhante àquele que a gente tem quando a gente instala um Active Directory, por exemplo, e tem o DNS público, que é um serviço que você expõe os seus endereços de IP público. Por exemplo, como os usuários externos vão chegar no site da Atek? Quando eles digitarem atek.com.br, vai ser feito uma solicitação para a zona de DNS pública da Atek, que vai ter um servidor de DNS. Então eu posso recarregar tudo isso para dentro do Azure.
+
+## Conectividade Híbrida
+
+### VPN (Rede Privada Virtual) site-to-site
+
+Mais alguns pontos importantes que a gente tem aqui também nas formas de conectividade: eu tenho as VPNs e o ExpressRoute. Para que as VPNs servem? Para que a gente conecte o ambiente local com o Azure, com um custo um pouco mais reduzido e usando o link de internet.
+
+Exemplo: a gente tem uma VPN com o nosso ambiente do Azure. Então eu tenho um firewall de borda. A gente tem aqui, por exemplo, um FortiGate na borda do nosso ambiente, e ele tem uma conexão, uma VPN site-to-site com o Azure. Ou seja, eu pego o IP do meu firewall e conecto com o IP do meu virtual network lá no Azure, usando a internet. Eu saio pelo meu link de internet, ele vai chegar e vai fechar essa conectividade.
+
+É seguro? É seguro porque uma VPN é um canal tunelado completamente criptografado. E ele se torna independente. É como se eu pegasse um pedaço da minha saída de internet e simplesmente criasse um túnel privado que está conectando somente com uma outra borda, com outro endereço, no caso o endereço do Azure. E aí eu consigo fechar essa conexão.
+
+### VPN (Rede Privada Virtual) point-to-site
+
+Eu tenho também a VPN point-to-site. O que é o point-to-site? Vocês devem estar muito acostumados a usar, que a gente também tem aqui. Seria eu conectar o meu notebook no ambiente. Ou seja, eu não estou interligando dois escritórios ou um escritório e o Azure, um escritório com uma filial. Eu estou fazendo com que o meu dispositivo, o meu notebook, chegue até o endereço. Então eu tenho a VPN point-to-site. Ou seja, no meu computador, ele é um ponto que está conectado naquele ambiente. Então, lá no Azure, a gente também pode fazer com que o nosso computador se conecte na rede do Azure.
+
+### ExpressRoute (Rota Expressa)
+
+E aí a gente tem um modelo de conectividade semelhante à VPN site-to-site, que é o ExpressRoute. Que ele é uma fibra interligada diretamente da Microsoft até o seu ambiente. Ele é muito mais caro. Mas pense que você tem uma fibra exclusiva para você. Isso traz uma performance absurda.
+
+Nem todos os locais vão ter suporte do ExpressRoute. Existem locais que você depende de uma última milha. Por exemplo, eu quero ter aqui no escritório da Atek, eu teria que contatar a Microsoft, validar como é a questão do ExpressRoute. Aí eu vou dar um exemplo. Eu vou pegar algum provedor. A Microsoft consegue chegar com a fibra até a Equinix. Deve ter pessoas aí que estudam com a gente que trabalha na Equinix, e lá dentro eles vão ter vários roteadores da Microsoft. E ali eu posso dar, contratar uma última milha com a Vivo, por exemplo, um exemplo de provedor que faz essa última milha.
+
+Então sai uma fibra daqui, vai para a Equinix, plugar lá, e de lá para a Microsoft. E existem algumas localidades, não são todas, que têm a disponibilidade de um link direto. Aí você não tem ali, no caso do meu exemplo, Equinix no meio do caminho. Vai direto a fibra. Mas nem todas as localidades têm essa disponibilidade, e o custo é um pouco mais caro.
+
+## Proteção avançada 
+
+### Azure Firewall
+
+<img width="520" height="214" alt="image" src="https://github.com/user-attachments/assets/a19f8cad-230c-43a0-bded-cc1fc664c6aa" />
+
+Ok, então são esses os formatos de conexão que a gente tem. A gente tem modelos de proteção também. O Azure Firewall, a gente consegue subir uma máquina que tem a função de roteador dentro do meio ambiente, caso eu tenha uma rede muito segmentada. Que a gente chama de NVA, Network Virtual Appliance. Quando vocês forem falar de conteúdo de redes, vocês vão ouvir falar muito em NVA. Mas ele simplesmente é uma máquina. Pode ser um Linux, por exemplo, com roteamento habilitado.
+
+Então esses são os pontos principais que a gente tem aqui, pessoal, dentro da estrutura de rede. A parte de VNet é uma parte extremamente importante. Eu sei que nem todos os alunos gostam. Quem já vem de infraestrutura gosta um pouco mais porque já está um pouco mais acostumado a lidar com padrões de rede, com a questão de entender como é a máscara de rede, o que são os barras, as barras 8, 16, 24.
+
+Mas ela é importante. A gente precisa entender, porque muitos problemas de conectividade existem quando a gente quer montar um cenário mais robusto. E eu estou dizendo que não é um problema, é a questão de uma configuração. Conforme os ambientes estão crescendo e expandindo, a gente precisa ter um pouquinho de domínio desses pontos.
+
+Talvez você seja um arquiteto que vai trabalhar numa outra linha que não precisa se meter a mão tanto em cima da parte de rede. Talvez você tenha em alguma empresa ou algum recurso que é especialista na parte de rede do Azure. E, dependendo do tamanho das empresas, essas segmentações existem. E aí pode facilitar um pouco.
+
+Mas o caminho para você chegar lá, eu sempre coloco para os alunos: não tenha medo da rede. A gente vai explorar um pouquinho disso. Se você precisar, pelo menos inicialmente, saber o básico, para que depois você consiga deslanchar um pouco mais em cima desses conteúdos.
 
 
 
