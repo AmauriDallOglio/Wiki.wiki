@@ -7,7 +7,10 @@ Para quem já trabalha com tecnologia, é possível hoje a empresa sobreviver se
 
 E isso significa que a estrutura de rede que a gente tem hoje como on-premises vai deixar de existir? Não. Se tivesse uma pergunta falando sobre se nos próximos anos as empresas deixarão de usar on-premises, eu diria que não. O datacenter sempre vai existir, algumas aplicações vão existir, alguma estrutura a gente vai continuar existindo para empresa de médio e grande porte.
 
+<img width="777" height="428" alt="image" src="https://github.com/user-attachments/assets/ae43603d-6f9e-4c21-a391-8c3653620b8d" />
+
 Para empresas pequenas, eu acredito que ainda pode ter até uma estabilidade maior usando a questão on-center, porque a gente sempre fala que ela é cara realmente, a nuvem pode ser cara ou não, dependendo do formato que você for utilizar, dependendo do que você já tem em casa hoje. Tudo isso pode fazer com que a nuvem para você tenha um custo diferenciado do que para outra empresa concorrente.
+
 Se chegar num determinado momento onde você tem que renovar, por exemplo, todo o seu pacote de servidores, a nuvem pode passar a ser algo barato. Mas se você já renovou seu parque de servidores há pouco tempo, se você tem um contrato, algo nesse sentido que vai perdurar por algum tempo, então também pode não ser caro. Você tem muitos clientes que a gente chega com a experiência que a gente tem de entendimento, porque o cliente sempre vai fazer o cálculo de quanto os servidores ele tem, se aquilo ali vai durar por cinco anos, fazer uma divisão mensal e dizer: “olha, na minha casa, para mim, a nuvem não está barata”.
 
 Mas tem cliente que a gente chega e ele precisa subir serviços novos, ele precisa entregar numa velocidade máxima, eram aplicações e ele precisa ter essa flexibilidade. E você fala para ele que ele consegue subir isso em uma velocidade muito grande, a área de negócio atender a demanda do business, essa empresa vai dizer: “olha, para mim vale muito a pena, porque eu não posso ficar dependendo de um hardware para que eu entregue algo novo dentro do meu negócio ou para que eu consiga atender uma demanda da minha área com velocidade”.
@@ -25,16 +28,22 @@ Quando a gente está na nuvem, a gente consegue fazer todas as escalas de forma 
 Se é uma máquina com a versão X, sistema operacional, está lá. “Ah, eu quero modernizar, eu não quero mais utilizar uma máquina por si só, quero colocar no serviço”, consumir isso em uma máquina que rodasse por código, como serverless, que a gente está acostumado a falar então a nuvem vai nos entregar essas possibilidades.
 
 O que a gente pode ver é que o nosso principal ativo de trabalho é em cima de Azure e em cima de cloud computing também, mas a grande maioria dos clientes trabalha com ambientes híbridos. Eles chegam com o ambiente on-premises e a gente começa a ter a necessidade de “tenho que colocar um software novo aqui, o que é melhor para a gente? Comprar uma máquina nova ou de repente colocar na nuvem?”, e o cliente vai gostando dessa flexibilidade.
+
 Quando eu preciso de uma máquina, simplesmente eu consigo ir lá e avaliar o valor “faz sentido colocar essa máquina na nuvem?”. Então, nesse ponto de vista, quando a gente faz geralmente um cálculo de retorno de investimento, sim, a nuvem pode gerar uma economia muito grande para você. E aí podemos entrar em vários outros fatores: consumo de energia, ambiente físico, controle de acesso, segurança, equipe técnica, etc.
+
 Quando vamos para a nuvem, passamos essa responsabilidade para o provedor, e isso diminui nossa camada administrativa. Vamos ver isso na disciplina com o modelo de responsabilidade compartilhada.
 
 Mas quero deixar claro: por mais que eu fale que nos próximos anos todas as empresas de médio e grande porte vão utilizar nuvem, não estamos descartando o on-premises. Nem sempre o melhor modelo vai ser na nuvem. Você pode ter uma aplicação legada que funciona bem no seu ambiente local, talvez não tenha compatibilidade para rodar na nuvem, talvez não tenha performance adequada.
+
 Então, para cada caso, deve haver análise. Quando falamos de arquitetura e nosso título é arquitetura avançada  precisamos dessa habilidade de olhar o cenário e entender qual o melhor lugar para posicionar cada aplicação.
+
 Não é porque eu gosto de trabalhar com Azure que vou colocar todos os workloads dentro do Azure. Isso pode tornar o ambiente caro e pior: sem performance. E aí o custo não se paga, porque se o cliente paga caro, mas tem performance, vende bastante, obtém retorno, o custo fica implícito. Mas pagar caro e performar mal é insustentável.
+
 Então temos que ter cuidado ao levar aplicações para a nuvem. Precisamos garantir performance. Se não fizer sentido, deixa on-premises.
 E qual o melhor cenário? O cenário mais adotado é ambiente híbrido. Cerca de 90% das empresas usam híbrido. Vamos ver os modelos de cloud na disciplina. Mas, resumidamente: híbrido é quando você tem sua estrutura on-premises interligada com a nuvem pública via VPN, ExpressRoute, etc., formando uma única rede.
 
 Esse é o cenário mais comum. Grandes empresas dificilmente vão adotar 100% cloud (cloud-only), tirar tudo local e levar para nuvem. Porque, como comentamos, nem sempre faz sentido.
+
 Claro que, se uma empresa está começando do zero, aí a visão muda: talvez valha mais a pena já nascer na nuvem. Mas isso depende de caso para caso.
 Não vamos nos estender mais. Comentem junto com a gente qual é a visão de vocês sobre esse ponto. Minha opinião é que, no Brasil, todos os clientes de médio ou grande porte vão ter pelo menos alguma aplicação em nuvem. Quando faço essa reflexão não estou dizendo que todo o ambiente precisa ir para lá, mas que pelo menos uma aplicação vai.
 
@@ -42,7 +51,8 @@ Não vamos nos estender mais. Comentem junto com a gente qual é a visão de voc
 
 # Conceitos de computação em nuvem
 
- 
+<img width="641" height="95" alt="image" src="https://github.com/user-attachments/assets/3f2f5130-d4c5-46d3-8c9f-4f1e3f7b5a9c" />
+
 Fundamentos de Cloud Computing. Agora vamos falar um pouco sobre conceitos de computação em nuvem. Seguindo esse conceito, eu trouxe a definição do NIST (National Institute of Standards and Technology). Esse instituto é responsável por definir diversos padrões para que qualquer pessoa ou empresa que queira prover um serviço, desenvolver ou publicar uma aplicação nova, possa utilizar essas diretrizes, mantendo-se alinhada ao que existe hoje no mercado.
 
 De forma resumida, segundo o NIST, computação em nuvem é um modelo de computação que permite o consumo sob demanda de poder computacional. Esse poder computacional pode ser composto por máquinas, bancos de dados, armazenamento, redes e assim por diante. Eu consumo esses recursos sob demanda, no momento em que eu quiser utilizá-los. Esses recursos funcionam em formato de pool, porque não tenho um recurso exclusivo só para mim; ele é compartilhado com várias outras pessoas.
