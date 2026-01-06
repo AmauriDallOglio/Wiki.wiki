@@ -1,0 +1,1 @@
+IA e Automação com Azure e Ferramentas Integrada
