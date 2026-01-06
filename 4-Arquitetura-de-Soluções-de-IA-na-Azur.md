@@ -1,0 +1,1 @@
+Arquitetura de Soluções de IA na Azur
