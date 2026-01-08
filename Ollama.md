@@ -24,6 +24,10 @@
 
 ### 6 A API retorna JSON estruturado para o serviço
 
+## Projeto
+
+https://github.com/AmauriDallOglio/Ollama
+
 
 
 
