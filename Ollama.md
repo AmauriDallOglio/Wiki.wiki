@@ -1,6 +1,6 @@
 # Arquitetura de uma aplicação que integra IA generativa com banco de dados SQL
 
-## Exemplo de API + Banco de Dados + LLM local (Ollama) para geração de respostas estruturadas em JSON.
+## Exemplo de API + Banco de Dados + LLM local (Ollama) e Docker para geração de respostas estruturadas em JSON.
 
 
 <img width="933" height="615" alt="image" src="https://github.com/user-attachments/assets/c6db6cea-8f80-4efc-b08f-6b378793e3e1" />
