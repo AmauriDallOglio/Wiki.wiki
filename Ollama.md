@@ -34,6 +34,8 @@ https://github.com/AmauriDallOglio/Ollama
 
 Sem precisar enviar dados para a internet (ideal para privacidade e uso offline).
 
+<img width="1474" height="279" alt="image" src="https://github.com/user-attachments/assets/bc88dd1c-88de-4390-b558-d440d5e15e65" />
+
 Ele expõe uma API HTTP local (por padrão em http://localhost:11434), que pode ser usada em qualquer linguagem (C#, Python, JavaScript etc.).
 
 Você pode usar os modelos como assistentes, geradores de código, ferramentas de análise de texto e muito mais.
