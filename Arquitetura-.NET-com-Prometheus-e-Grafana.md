@@ -127,8 +127,7 @@ pause'
 Verificar targets: 
 * Acesse http://localhost:9090/targets 
 
-<img width="1908" height="595" alt="image" src="https://github.com/user-attachments/assets/13abf97b-9307-4383-94d4-d05797280c5a" />
-
+<img width="1551" height="591" alt="image" src="https://github.com/user-attachments/assets/52e9cb66-3285-4c56-b09a-f3057e08f0b8" />
 
 Você deve ver dois jobs:
 * prometheus → status UP
@@ -166,19 +165,44 @@ Você deve ver dois jobs:
 * Benefício: desacoplamento. Cada serviço pode evoluir, escalar ou ser substituído sem impactar os outros.
 * O Prometheus + Grafana entram como observabilidade centralizada, monitorando todos esses serviços em conjunto.
 
-
-Baixe o Grafana em [grafana.com](https://grafana.com/grafana/download).
+ 
 Rode o servidor (grafana-server.exe).
-Acesse http://localhost:3000 (usuário/senha padrão: admin/admin).
-Configure o Prometheus como Data Source:
-* URL: http://localhost:9090
-* Clique em Save & Test.
+* Baixe o Grafana em [grafana.com](https://grafana.com/grafana/download).
+* Instale e rode o servidor (grafana-server.exe).
+* Rode o servidor (grafana-server.exe).
+* Acesse http://localhost:3000
+  * Usuário padrão: admin
+  * Senha padrão: admin (vai pedir para trocar na primeira vez).
+* Configure o Prometheus como Data Source:
+  * URL: http://localhost:9090
+  * Clique em Save & Test.
+
+### Conectar o Grafana ao Prometheus
+
+No Grafana, vá em Configuration > Data Sources.
+Clique em Add data source.
+Escolha Prometheus.
+onfigure a URL: http://localhost:9090
+
+<img width="1440" height="675" alt="image" src="https://github.com/user-attachments/assets/b46158d7-150b-4c0a-a7ca-248389cbf34e" />
+
+Se tudo estiver certo, o Grafana confirma a conexão.
+
+<img width="1259" height="273" alt="image" src="https://github.com/user-attachments/assets/d1e9f5f7-e707-487d-b889-988295a5c040" />
+
+
+<img width="1467" height="674" alt="image" src="https://github.com/user-attachments/assets/e9921f39-3217-48ff-a336-dac93d5846eb" />
 
 
 ## Dashboards no Grafana
 
+Para montar dashboards no Grafana, você precisa saber quais métricas estão disponíveis nos seus serviços instrumentados com OpenTelemetry + Prometheus. Aqui vai uma lista prática das métricas mais comuns que você pode usar:
+
+<img width="1277" height="848" alt="image" src="https://github.com/user-attachments/assets/aa11d255-534d-4f26-8d82-1261ddea380b" />
+
+
 Métricas principais para .NET
 
-
+<img width="1839" height="812" alt="image" src="https://github.com/user-attachments/assets/c47522d5-6f7a-4dca-baec-81236394ef44" />
 
 
