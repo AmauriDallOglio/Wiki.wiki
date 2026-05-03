@@ -6,16 +6,36 @@ Este projeto segue uma arquitetura moderna de microserviços em .NET, com autent
 Cada serviço expõe métricas via /metrics para serem coletadas pelo Prometheus e visualizadas no Grafana.
 
 * Serviços monitorados
-* AutenticadorJwt = autenticação e autorização centralizada.
-* Maia (Frontend/BFF) = gateway único para o usuário.
-* Ollama (IA local) = inteligência artificial offline.
-* Email (Backend) = envio de mensagens.
-* Dropbox (Backend) = manipulação de arquivos.
-* Financeiro (Backend) = gestão financeira.
-* Prometheus = coleta de métricas.
-* Grafana = visualização e dashboards.
+  * AutenticadorJwt = autenticação e autorização centralizada.
+  * Maia (Frontend/BFF) = gateway único para o usuário.
+  * Ollama (IA local) = inteligência artificial offline.
+  * Email (Backend) = envio de mensagens.
+  * Dropbox (Backend) = manipulação de arquivos.
+  * Financeiro (Backend) = gestão financeira.
+  * Prometheus = coleta de métricas.
+  * Grafana = visualização e dashboards.
 
-## Configuração do Prometheus
+Para monitorar os resultados implentados (timeouts, retries e fallbacks), precisa expor essas informações como logs, métricas e traces. Isso permite acompanhar em tempo real no Grafana.
+
+<img width="1191" height="656" alt="image" src="https://github.com/user-attachments/assets/3fc30c18-4c86-4bd4-86fb-7734104825e6" />
+
+Instalar pacotes:
+* dotnet add package OpenTelemetry.Extensions.Hosting
+* dotnet add package OpenTelemetry.Instrumentation.AspNetCore
+* dotnet add package OpenTelemetry.Instrumentation.Http
+* dotnet add package OpenTelemetry.Exporter.Prometheus.AspNetCore
+
+Resultado
+* O Prometheus coleta métricas acessando http://localhost:5000/metrics.
+* Métricas disponíveis:
+  * http_server_request_duration_seconds (latência das requisições)
+  * http_client_request_duration_seconds (latência das chamadas externas)
+  * http_server_requests_total (quantidade de requisições)
+  * http_client_requests_total (quantidade de chamadas externas)
+
+
+
+## Prometheus
 
 * É uma ferramenta de monitoramento e coleta de métricas.
 * Funciona como um “radar”: ele acessa periodicamente os endpoints /metrics dos seus serviços e guarda os dados.
@@ -26,13 +46,27 @@ Cada serviço expõe métricas via /metrics para serem coletadas pelo Prometheus
   * Status de disponibilidade (UP/DOWN).
 * Benefício: você consegue entender o comportamento dos seus sistemas em tempo real, detectar falhas e prever gargalos.
 
+O Prometheus não funciona como um “mensageiro” que recebe texto arbitrário. Ele só coleta métricas expostas pela sua API em um formato específico. Então, quando você fala em “enviar uma mensagem de teste”, o equivalente seria expor uma métrica personalizada na sua API e depois verificar se o Prometheus consegue coletar.
 
+Para usar o Prometheus você precisa instalar e rodar o servidor Prometheus separadamente, ele não vem junto com o .NET. O que o AddPrometheusExporter() faz é expor as métricas da sua aplicação em um endpoint HTTP (/metrics). O Prometheus é quem vai coletar esses dados periodicamente e armazenar para consulta.
+
+Na API você precisa liberar o endpoint /metrics da autenticação JWT e garantir que o Prometheus Exporter está configurado, o que está acontecendo é que o seu endpoint /metrics ainda está passando pelo middleware de autenticação JWT e devolvendo JSON de erro. O Prometheus só entende texto plano no formato de métricas, então precisamos garantir duas coisas na API,
 
 Baixe o Prometheus em [prometheus.io/download](https://prometheus.io/download).
 
-Crie o arquivo prometheus.yml com os jobs dos serviços:
+Rodar Prometheus, no PowerShell, dentro da pasta do Prometheus: .\prometheus.exe --config.file=prometheus.yml
+<img width="1900" height="551" alt="image" src="https://github.com/user-attachments/assets/550e0cd6-d552-4805-9cb3-7d2771414733" />
 
-O prometheus.yml atual está configurado apenas para o próprio Prometheus (localhost:9090). Se você quer que ele coletemétricas da sua API .NET, precisa adicionar um novo scrape_config apontando para o endpoint /metrics da sua aplicação.
+<img width="1244" height="244" alt="image" src="https://github.com/user-attachments/assets/5344cdf4-b657-47ee-8b03-9bb8feb7c80f" />
+
+Crie o arquivo prometheus.yml com os jobs dos serviços: O prometheus.yml atual está configurado apenas para o próprio Prometheus (localhost:9090). Se você quer que ele coletemétricas da sua API .NET, precisa adicionar um novo scrape_config apontando para o endpoint /metrics da sua aplicação.
+
+* Se a sua API está rodando em http://localhost:5135/swagger/index.html, isso significa que ela está exposta na porta 5135. Para o Prometheus conseguir coletar métricas, você precisa ajustar o prometheus.yml para apontar para essa porta e para o endpoint /metrics (que é onde o OpenTelemetry expõe os dados).
+
+<img width="1605" height="898" alt="image" src="https://github.com/user-attachments/assets/e00b6d88-ad96-40cd-8550-1562f59ae4be" />
+
+Se você tem outro serviço rodando e quer que o Prometheus monitore esse serviço também, o que precisa ser feito é adicionar mais um scrape job no arquivo prometheus.yml.
+
 
 global:
   scrape_interval: 15s
@@ -66,18 +100,44 @@ scrape_configs:
     static_configs:
       - targets: ["localhost:5057"]
 
+
+Para o start do Prometheus no Windows sem precisar digitar os comandos manualmente no PowerShell, você pode criar um arquivo .bat. Esse arquivo vai abrir o Prometheus já com o prometheus.yml configurado.
+
 Crie o script start-prometheus.bat:
+Abra o Bloco de Notas, cole o conteúdo abaixo, salve como start-prometheus.bat dentro da pasta C:\Prometheus.  Atenção: escolha “Todos os arquivos (.)” em vez de “.txt” na hora de salvar. Dê um duplo clique no arquivo start-prometheus.bat. O Prometheus vai iniciar e abrir os logs no console.
+
+Acesse http://localhost:9090 no navegador para confirmar.
 
 '@echo off
+
 cd /d C:\Prometheus
+
 echo Iniciando Prometheus...
+
 start prometheus.exe --config.file=prometheus.yml
+
 timeout /t 5 >nul
+
 start http://localhost:9090/targets
+
 pause'
 
 
-## Configuração do Grafana
+
+Verificar targets: 
+* Acesse http://localhost:9090/targets 
+
+<img width="1908" height="595" alt="image" src="https://github.com/user-attachments/assets/13abf97b-9307-4383-94d4-d05797280c5a" />
+
+
+Você deve ver dois jobs:
+* prometheus → status UP
+* autenticacaojwt → status UP (se sua API estiver rodando e expondo métricas).
+
+
+
+
+## Grafana
 
 * É uma plataforma de visualização de dados.
 * Ele se conecta ao Prometheus (que coleta os dados) e transforma em gráficos, dashboards e alertas.
