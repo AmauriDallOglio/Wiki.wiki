@@ -2,7 +2,7 @@
 
 ## Contexto da Arquitetura
 
-Este projeto segue uma arquitetura moderna de microserviços em .NET, com autenticação centralizada via JWT e um frontend integrador (Maia/BFF).
+Este projeto segue uma arquitetura de microserviços em .NET, com autenticação centralizada via JWT e um frontend integrador (Maia/BFF).
 Cada serviço expõe métricas via /metrics para serem coletadas pelo Prometheus e visualizadas no Grafana.
 
 * Serviços monitorados
