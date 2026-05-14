@@ -2,7 +2,7 @@
 
 Os prompts são essas telinhas pretas onde passamos comandos, provavelmente você já deve ter visto, mas quando começaram a surgir ferramentas de Inteligência Artificial, criou-se muita complexidade em relação a prompts e diversas maneiras de extrair qualidade das respostas obtidas. Para lidar com isso, surgiu uma nova profissão: o engenheiro de prompts.
 
-Basicamente, o prompt é o comando ou a instrução que uma pessoa fornece a um sistema de inteligência artificial para extrair o máximo de resultado possível. Em ferramentas como o ChatGPT, o prompt é o texto digitado na área de conversa, solicitando algo da ferramenta. Assim, o prompt representa a forma como interagimos com o modelo de IA — é por meio dele que dizemos o que queremos, como queremos e em que formato esperamos a resposta.
+Basicamente, o prompt é o comando ou a instrução que uma pessoa fornece a um sistema de inteligência artificial para extrair o máximo de resultado possível. Em ferramentas como o ChatGPT, o prompt é o texto digitado na área de conversa, solicitando algo da ferramenta. Assim, o prompt representa a forma como interagimos com o modelo de IA é por meio dele que dizemos o que queremos, como queremos e em que formato esperamos a resposta.
 
 Podemos imaginar a inteligência artificial como um supercomputador com vasto conhecimento. O papel do engenheiro de prompt é escrever instruções claras, detalhadas e bem estruturadas, capazes de filtrar esse conhecimento imenso e retornar apenas as informações mais relevantes e precisas. O objetivo é evitar respostas genéricas ou aleatórias, buscando resultados contextualizados, direcionados e assertivos. O engenheiro de prompt reduz a aleatoriedade das respostas, estabelecendo moldes, regras e padrões que a IA deve seguir.
 
