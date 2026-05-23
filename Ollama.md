@@ -140,6 +140,10 @@ Claro, Amauri! Eu vou tentar me lembrar dele. Como foi que você nos conheceu? V
 /? shortcuts	Mostra os atalhos de teclado disponíveis (por exemplo, como enviar várias linhas, copiar texto, etc.)	/? shortcuts — exibe os atalhos interativos.
 
 
+<img width="1022" height="372" alt="image" src="https://github.com/user-attachments/assets/9ed82815-0ed6-42a0-9345-0551e1f8459d" />
+
+
+
 # Docker
 
 ## Docker Desktop (Windows)
